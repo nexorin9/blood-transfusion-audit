@@ -1,0 +1,96 @@
+# 临床用血审核闭环系统 · 常驻受理台 systemd 单元
+#
+# 装法（详见 docs/install.md）：
+#     useradd --system --home /opt/blood-audit --shell /usr/sbin/nologin bloodaudit
+#     mkdir -p /etc/blood-audit /opt/blood-audit/data /opt/blood-audit/logs
+#     cp .env.example /etc/blood-audit/blood-audit.env && chmod 600 /etc/blood-audit/blood-audit.env
+#     cp deploy/blood-audit.service /etc/systemd/system/blood-audit.service
+#     systemctl daemon-reload && systemctl enable --now blood-audit
+#
+# 凭据**不写在这个单元里**：全部在 /etc/blood-audit/blood-audit.env（0600 root:root），
+# 由 systemd 的 EnvironmentFile 以 PID 1 身份读进来再降权跑业务进程。
+# 这样「谁能看到密钥」有唯一答案，密钥也不会随 unit 文件进版本库。
+
+[Unit]
+Description=临床用血审核闭环系统 · 常驻受理台
+Documentation=file:/opt/blood-audit/docs/install.md
+# 受理台要连院内 FHIR / 只读视图 / EMR，网络先起来；PostgreSQL 起来后本服务才连得上
+After=network-online.target postgresql.service
+Wants=network-online.target
+# 反复起不来就别再拉了，留住现场给运维查（否则日志被刷爆，真因看不见）。
+# 这两项属于 [Unit]（systemd 229 起从 [Service] 迁过来的）。
+StartLimitBurst=5
+StartLimitIntervalSec=300
+
+[Service]
+# Type=exec 要求 systemd ≥ 240（麒麟 V10 / 统信 UOS / CentOS 8+ 都满足）。
+# CentOS 7（systemd 219）请把这一行改成 Type=simple，其余不动。
+Type=exec
+
+# ---- 非 root 运行 ---------------------------------------------------------
+# 受理台只需要读代码、写自己的 data/ 与 logs/，不需要任何特权。
+User=bloodaudit
+Group=bloodaudit
+UMask=0077
+
+# ---- 工作目录与代码位置 ---------------------------------------------------
+WorkingDirectory=/opt/blood-audit
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+# 监听地址与端口：默认绑内网可达的地址。改成 127.0.0.1 就只能本机访问
+# （前面另挂 nginx 反代时用这个）。公网出口由院区防火墙挡，本服务自己不联公网。
+Environment=BLOOD_BIND_HOST=0.0.0.0
+Environment=BLOOD_BIND_PORT=8080
+
+# ---- 环境文件（凭据位全在这里） -----------------------------------------
+# 不带 "-" 前缀：文件缺失就启动失败并报错，而不是悄悄用空凭据跑起来。
+EnvironmentFile=/etc/blood-audit/blood-audit.env
+
+# ---- 启动前自检：缺凭据当场退出，不带病上岗 ------------------------------
+ExecStartPre=/opt/blood-audit/.venv/bin/python -m blood_audit.cli selfcheck
+
+# ---- 启动 -----------------------------------------------------------------
+ExecStart=/opt/blood-audit/.venv/bin/python -m blood_audit.serve --host ${BLOOD_BIND_HOST} --port ${BLOOD_BIND_PORT} --log-level info
+
+# ---- 优雅停机 -------------------------------------------------------------
+# uvicorn 收到 SIGTERM 后会停止收新请求、把在途请求做完再退；
+# 45 秒还退不完才由 systemd 补 SIGKILL——留够时间把写回待办队列落库。
+KillSignal=SIGTERM
+TimeoutStopSec=45
+KillMode=mixed
+SendSIGKILL=yes
+
+# ---- 异常退出自动拉起 -----------------------------------------------------
+Restart=on-failure
+RestartSec=5s
+
+# ---- 沙箱加固 -------------------------------------------------------------
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+# ProtectSystem=strict 把整个文件系统变只读，只放开这两处可写目录
+ReadWritePaths=/opt/blood-audit/data /opt/blood-audit/logs
+
+# ---- 日志 -----------------------------------------------------------------
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=blood-audit
+
+[Install]
+WantedBy=multi-user.target

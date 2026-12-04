@@ -1,0 +1,2 @@
+﻿case_id,category,expected_verdict,actual_verdict,expected_stage,actual_stage,difference_rule_id,basis_anchor,source,note
+GOLD-0031,环节顺序颠倒,环节顺序颠倒,无异常,输血中观察,—,R1,投递表第 202 行 · observations[].observation_at=2026-02-04 13:40 晚于 procedure.ended_at=2026-02-04 11:40,输血记录本 2025-03 册 · 投递表第 202 行 · 双人独立标注（输血科审核岗 + 临床医师）· 第 3 轮,期望 环节顺序颠倒，内核未报出问题

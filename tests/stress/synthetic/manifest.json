@@ -1,0 +1,67 @@
+{
+  "schema": "blood-audit.synthetic-cohort/v1",
+  "generator": {
+    "name": "scripts/gen_synthetic_cohort.py",
+    "version": "1.0.0",
+    "seed": 20260101,
+    "bags_requested": 1000
+  },
+  "reference_time": "2026-12-03 00:00",
+  "source": "builtin-synthetic",
+  "note": "压力集子集：由 scripts/gen_synthetic_cohort.py 生成，不参与通过判定",
+  "counts": {
+    "bags": 200,
+    "shapes": {
+      "missing_consent": 13,
+      "normal": 66,
+      "adverse_event_unhandled": 8,
+      "stage_out_of_order": 14,
+      "missing_indication": 9,
+      "missing_observation": 9,
+      "duplicate_callback": 13,
+      "duplicate_request_no": 15,
+      "one_bag_two_issues": 9,
+      "overdue_no_callback": 14,
+      "missing_post_management": 14,
+      "adverse_event_handled": 11,
+      "voided_then_issued": 5
+    }
+  },
+  "files": [
+    {
+      "path": "cohort_bundle.json",
+      "bytes": 1203212,
+      "sha256": "c4f6867f447a236c4dbd0177b5fca750d88654a9a7e63d39e4d710376823b450"
+    },
+    {
+      "path": "views_blood_request.csv",
+      "bytes": 42411,
+      "sha256": "ec4163bfab8def9b08278d53c378ae2980029a9d80e8273f913b063e70bb4975"
+    },
+    {
+      "path": "views_blood_issue.csv",
+      "bytes": 19110,
+      "sha256": "bd40f73991f08fb10812f1ef184d863356ce7a8796ac64ef33854e5c200bda6a"
+    },
+    {
+      "path": "views_transfusion_record.csv",
+      "bytes": 124338,
+      "sha256": "3366822378213e1c1c5d3c834aa15a6f44ba0ddf02d8b9b5890a8f862c14011a"
+    },
+    {
+      "path": "views_load.sql",
+      "bytes": 140469,
+      "sha256": "2275a4eed35c27a6ff1cf3d48d8fcabc8cb525a2698f48930bee41cd9e18b5f3"
+    },
+    {
+      "path": "cohort_delivery.xlsx",
+      "bytes": 81808,
+      "sha256": "62f054d6b31886102a588243d6d62cc653f1ea614cf8512e4647b43bed396ba6"
+    },
+    {
+      "path": "cohort_delivery.csv",
+      "bytes": 76477,
+      "sha256": "d18079e186ce474123eab85a0e32618ec29b850e58f2779f10adfef1081a6919"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+# 环节 → 下一棒路由表（版本化）
+#
+# 这张表回答的问题是：**一条袋链走到某个环节时，该把棒交给谁**。
+# 环节清单本身依据国卫医发〔2018〕8号 十七（二）2（临床用血审核的九个环节），
+# 但「谁接棒」是院内口径，因此走配置、不写死在代码里。
+#
+# 每次派发都把 version 记进事件链 —— 事后能复核「当时是按哪一版口径派的」。
+# 本院增减环节时改这张表并升版本号，不改码。
+#
+# dept_from 两种取值：
+#   request_dept —— 取申请单上的科室（临床与床旁环节：谁申请谁接）
+#   fixed        —— 取下方 dept 字段写死的科室（配血岗在输血科、医务科在医务科）
+
+version: "route-2026.12.03-1"
+
+stages:
+  - seq: 1
+    stage: 用血申请
+    role: 临床医师
+    dept_from: request_dept
+
+  - seq: 2
+    stage: 输血治疗知情同意
+    role: 临床医师
+    dept_from: request_dept
+
+  - seq: 3
+    stage: 适应证判断
+    role: 临床医师
+    dept_from: request_dept
+
+  - seq: 4
+    stage: 配血
+    role: 配血岗
+    dept_from: fixed
+    dept: 输血科
+
+  - seq: 5
+    stage: 取血发血
+    role: 配血岗
+    dept_from: fixed
+    dept: 输血科
+
+  - seq: 6
+    stage: 临床输血
+    role: 床旁护理
+    dept_from: request_dept
+
+  - seq: 7
+    stage: 输中观察
+    role: 床旁护理
+    dept_from: request_dept
+
+  - seq: 8
+    stage: 输后管理
+    role: 临床医师
+    dept_from: request_dept
+
+  - seq: 9
+    stage: 临床用血审核
+    role: 医务科
+    dept_from: fixed
+    dept: 医务科

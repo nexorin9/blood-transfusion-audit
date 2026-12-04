@@ -1,0 +1,44 @@
+# 构建镜像时排除的东西：运行时数据、凭据、测试与开发物料一律不进镜像。
+# 目标很单纯——**镜像里不该出现任何密钥或院内数据**。
+
+# 凭据与本地环境
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 运行时数据（袋链状态库、投递目录、告警日志）
+data/
+logs/
+out/
+reports/
+
+# 版本库与 Python 缓存
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+coverage/
+
+# 测试与开发物料
+tests/
+scripts/
+design-system/
+docs/
+benchmarks/
+.benchmarks/
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store

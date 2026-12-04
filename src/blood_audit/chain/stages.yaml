@@ -1,0 +1,235 @@
+# 九环节版本化配置（环节清单 · 责任方 · 时限 · 必审性）
+#
+# 这张表回答的问题是：**一条袋链要走过哪几个环节，每一环谁负责、多久必须走完、
+# 能不能跳**。环节清单本身有制度依据，时限与是否允许跳环是院内口径，因此
+# 走配置、不写死在代码里。
+#
+# 制度依据：国卫医发〔2018〕8号 十七（二）2
+#   「临床用血审核包括但不限于用血申请、输血治疗知情同意、适应证判断、配血、
+#     取血发血、临床输血、输血中观察和输血后管理等环节，**并全程记录，
+#     保障信息可追溯**」。
+# 原文用「包括但不限于」，即环节清单**每院可增减**——所以这里是配置，
+# 本院增减环节改这张表并升版本号，不改码。
+#
+# 版本口径：
+#   version         配置版本号。每改一次这张表就升一次版本号；版本号随审核记录
+#                   留痕，事后能复核「当时是按哪一版口径判的」。
+#   effective_from  这一版从哪天起生效（受理时按受理时刻取当时生效的版本）。
+#   baseline_version 这一版跟哪份制度基线比对增减（默认 stages.base.yaml）。
+#   removed_stages  本院**减掉**的环节：必须写理由 + 审批人。制度基线不动，
+#                   减环节的留痕留在本院这一版里。
+#
+# 字段口径：
+#   seq                 环节序号，必须从 1 连续排下去（装载时校验）
+#   stage               环节名（对外与导出物用这个）
+#   state               该环节完成后链进入的状态（11 状态之一）
+#   role                责任岗位（临床医师 / 配血岗 / 床旁护理 / 医务科）——
+#                       即「责任方类型」
+#   dept_from           责任科室取法：request_dept（取申请科室）或 fixed（取 dept）
+#   dept                dept_from=fixed 时写死的科室
+#   deadline_minutes    该环节时限（分钟）。**院内口径初值，待输血科按本院实际
+#                       口径核定**；依据待补，本轮不作为制度条款引用
+#   emergency_deadline_minutes
+#                       急救用血的缩短时限（分钟）。**急救优先队列
+#                       （Task 39）是这一口径的权威来源**，本表只是缺省值
+#   required            是否必审环节：链必须走到这一环并留下可核对的记录
+#   allow_skip          是否允许跳环。**必审且不允许跳的环节不可跳**；
+#                       允许跳的环节跳过时必须留痕（理由 + 审批人），否则
+#                       链停在待确认（R2）
+#   confirmation_point  人工确认点：consent（知情同意签署）/ indication
+#                       （适应证判断医师签字）/ 空。确认点缺任一，链停在
+#                       待确认，不自动放行后续环节
+#   missing_consequence 该环缺失时在审核底稿上怎么写
+#   basis               这一环的制度依据（逐环标注，便于导出物回指）
+#   origin              环节来源：institutional（制度环节）/ hospital-local
+#                       （**本院自增环节**）。不在制度基线里的环节必须标
+#                       hospital-local，否则装载时拒收
+#   basis_status        依据状态：confirmed（依据已核）/ pending（**依据待补**）。
+#                       院内自增环节默认 pending；标 confirmed 必须给出依据文号
+#   depends_on          前置依赖：这些环节必须在本环**之前**完成（序号必须小于
+#                       本环 seq）。把后置环节设为前置环节的必审前置 → 装载拒绝
+
+version: "stages-2026.12.03-1"
+effective_from: "2026-01-01"
+basis: "国卫医发〔2018〕8号 十七（二）2（临床用血审核的九个环节……并全程记录，保障信息可追溯）"
+baseline_version: "stages-baseline-2018-08"
+
+# 本院减掉的环节留痕。每一项都要写理由 + 审批人；没有理由的删除在装载时
+# 就被拒（尤其是制度上的必审环节）。当前本院未减环节。
+removed_stages: []
+
+stages:
+  - seq: 1
+    stage: 用血申请
+    state: 申请
+    role: 临床医师
+    dept_from: request_dept
+    dept: ""
+    deadline_minutes: 30
+    emergency_deadline_minutes: 10
+    required: true
+    allow_skip: false
+    confirmation_point: ""
+    missing_consequence: 用血申请未进链
+    basis: "国卫医发〔2018〕8号 十七（二）2 · 用血申请"
+    origin: institutional
+    basis_status: confirmed
+    depends_on: []
+    time_field: request_at
+
+  - seq: 2
+    stage: 输血治疗知情同意
+    state: 待确认
+    role: 临床医师
+    dept_from: request_dept
+    dept: ""
+    deadline_minutes: 60
+    emergency_deadline_minutes: 20
+    required: true
+    allow_skip: false
+    confirmation_point: consent
+    missing_consequence: 缺输血治疗知情同意签署
+    basis: "国卫医发〔2018〕8号 十七（二）2 · 输血治疗知情同意"
+    origin: institutional
+    basis_status: confirmed
+    depends_on: [1]
+    time_field: consent_signed_at
+
+  - seq: 3
+    stage: 适应证判断
+    state: 审批
+    role: 临床医师
+    dept_from: request_dept
+    dept: ""
+    deadline_minutes: 60
+    emergency_deadline_minutes: 20
+    required: true
+    allow_skip: false
+    confirmation_point: indication
+    missing_consequence: 缺适应证判断医师签字
+    basis: "国卫医发〔2018〕8号 十七（二）2 · 适应证判断"
+    origin: institutional
+    basis_status: confirmed
+    depends_on: [2]
+    time_field: indication_approved_at
+
+  - seq: 4
+    stage: 配血
+    state: 配血
+    role: 配血岗
+    dept_from: fixed
+    dept: 输血科
+    deadline_minutes: 30
+    emergency_deadline_minutes: 10
+    required: true
+    allow_skip: true
+    confirmation_point: ""
+    missing_consequence: 缺配血记录（跳环须留理由与审批人）
+    basis: "国卫医发〔2018〕8号 十七（二）2 · 配血"
+    origin: institutional
+    basis_status: confirmed
+    depends_on: [3]
+    time_field:
+    required_observation_items: []
+
+  - seq: 5
+    stage: 取血发血
+    state: 取血发血
+    role: 配血岗
+    dept_from: fixed
+    dept: 输血科
+    deadline_minutes: 30
+    emergency_deadline_minutes: 10
+    required: true
+    allow_skip: true
+    confirmation_point: ""
+    missing_consequence: 缺发血记录（跳环须留理由与审批人）
+    basis: "国卫医发〔2018〕8号 十七（二）2 · 取血发血"
+    origin: institutional
+    basis_status: confirmed
+    depends_on: [4]
+    time_field: issued_at
+    required_observation_items: []
+
+  - seq: 6
+    stage: 临床输血
+    state: 临床输血
+    role: 床旁护理
+    dept_from: request_dept
+    dept: ""
+    deadline_minutes: 120
+    emergency_deadline_minutes: 30
+    required: true
+    allow_skip: false
+    confirmation_point: ""
+    missing_consequence: 缺临床输血记录
+    basis: "国卫医发〔2018〕8号 十七（二）2 · 临床输血"
+    origin: institutional
+    basis_status: confirmed
+    depends_on: [5]
+    time_field: procedure_started_at
+    end_time_field: procedure_ended_at
+    required_observation_items: []
+
+  - seq: 7
+    stage: 输血中观察
+    state: 输中观察
+    role: 床旁护理
+    dept_from: request_dept
+    dept: ""
+    deadline_minutes: 240
+    emergency_deadline_minutes: 60
+    required: true
+    allow_skip: false
+    confirmation_point: ""
+    missing_consequence: 缺输中观察记录
+    basis: "国卫医发〔2018〕8号 十七（二）2 · 输血中观察"
+    origin: institutional
+    basis_status: confirmed
+    depends_on: [6]
+    time_field:
+    # 本院床旁回传表的三项必填观察项。**院内口径，依据待补**——制度原文只说
+    # 「输血中观察」这一环要全程记录，具体看哪几项由本院定；改口径改这张表
+    # 并升版本号，不改码。
+    required_observation_items:
+      - 输注速度
+      - 患者反应
+      - 血压
+
+  - seq: 8
+    stage: 输血后管理
+    state: 输后管理
+    role: 临床医师
+    dept_from: request_dept
+    dept: ""
+    deadline_minutes: 480
+    emergency_deadline_minutes: 120
+    required: true
+    allow_skip: false
+    confirmation_point: ""
+    missing_consequence: 缺输后管理记录
+    basis: "国卫医发〔2018〕8号 十七（二）2 · 输血后管理"
+    origin: institutional
+    basis_status: confirmed
+    depends_on: [6]
+    time_field: post_management_at
+    required_observation_items: []
+
+  - seq: 9
+    stage: 临床用血审核
+    state: 已闭环
+    role: 医务科
+    dept_from: fixed
+    dept: 医务科
+    deadline_minutes: 1440
+    emergency_deadline_minutes: 480
+    required: true
+    allow_skip: false
+    confirmation_point: ""
+    missing_consequence: 未经临床用血审核归档
+    basis: "国卫医发〔2018〕8号 十七（二）2 · 临床用血审核"
+    origin: institutional
+    basis_status: confirmed
+    depends_on: [8]
+    time_field:
+    required_observation_items: []

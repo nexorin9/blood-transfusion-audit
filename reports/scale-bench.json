@@ -1,0 +1,163 @@
+{
+  "schema": "blood-audit.scale-bench/v1",
+  "generated_at": "2026-12-04 05:25:48",
+  "command": "python3 scripts/bench_scale.py --bags 1000 --concurrency 200 --pg-embedded --procs 4",
+  "cohort_path": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_088_20261203_011838/blood-transfusion-audit/data/synthetic/cohort_delivery.csv",
+  "seed": 20260101,
+  "db_url": "postgresql://postgres:@/postgres?host=/Users/kamini/Library/Caches/TemporaryItems/python_PostgresServer/bcc8fa58b1",
+  "engine": "PostgreSQL（内嵌，生产库口径）",
+  "procs": 4,
+  "out_stem": "scale-bench",
+  "machine": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M4",
+    "python": "3.10.20",
+    "cpu_count": 10
+  },
+  "scale": {
+    "target_bags": 1000,
+    "concurrency": 200,
+    "accept_workers": 16,
+    "sheets": 200,
+    "delivery_rows": 2907
+  },
+  "accept": {
+    "count": 1000,
+    "p50": 68.71,
+    "p95": 86.34,
+    "p99": 96.92,
+    "max": 114.24,
+    "mean": 69.48,
+    "ok": 1000,
+    "elapsed_s": 4.357,
+    "qps": 229.54,
+    "error_rate": 0.0,
+    "status_counts": {
+      "201": 1000
+    }
+  },
+  "returns": {
+    "count": 200,
+    "p50": 133.07,
+    "p95": 199.97,
+    "p99": 225.88,
+    "max": 275.9,
+    "mean": 139.33,
+    "error_rate": 0.0,
+    "throughput_per_s": 319.1,
+    "stages": 1383,
+    "advanced_bags": 200,
+    "stopped": 0,
+    "error_samples": []
+  },
+  "baseline": {
+    "count": 200,
+    "p50": 142.7,
+    "p95": 331.97,
+    "p99": 524.83,
+    "max": 593.85,
+    "mean": 168.42,
+    "error_rate": 0.0,
+    "stages": 1457
+  },
+  "curve": [
+    {
+      "concurrency": 25,
+      "count": 25,
+      "p50": 72.5,
+      "p95": 82.82,
+      "p99": 85.22,
+      "max": 85.22,
+      "error_rate": 0.0,
+      "stages": 161
+    },
+    {
+      "concurrency": 50,
+      "count": 50,
+      "p50": 60.74,
+      "p95": 95.32,
+      "p99": 104.89,
+      "max": 104.89,
+      "error_rate": 0.0,
+      "stages": 353
+    },
+    {
+      "concurrency": 100,
+      "count": 100,
+      "p50": 97.6,
+      "p95": 166.54,
+      "p99": 186.5,
+      "max": 195.51,
+      "error_rate": 0.0,
+      "stages": 727
+    },
+    {
+      "concurrency": 200,
+      "count": 200,
+      "p50": 121.14,
+      "p95": 321.25,
+      "p99": 383.37,
+      "max": 471.34,
+      "error_rate": 0.0,
+      "stages": 1387
+    }
+  ],
+  "console": {
+    "captured": true,
+    "rows_ready_ms": 475.44,
+    "dom_content_loaded_ms": 124.2,
+    "load_event_ms": 124.4,
+    "first_contentful_paint_ms": 128.0,
+    "response_end_ms": 59.1,
+    "table_rows": 100,
+    "pager_text": "第 1 / 13 页 · 筛选后共 1205 条 · 每页 100 条",
+    "overview_count": "1205",
+    "pagination": {
+      "default_page_size": 100,
+      "default_count": 100,
+      "default_pages": 13,
+      "page_size": 200,
+      "count": 200,
+      "pages": 7,
+      "total": 1205
+    },
+    "interactive": true,
+    "screenshot": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_088_20261203_011838/blood-transfusion-audit/docs/screenshots/console-scale-load.png",
+    "load_running_during_capture": true
+  },
+  "gates": [
+    {
+      "name": "环节推进延迟 P95",
+      "ok": true,
+      "detail": "199.97 ms ≤ 300 ms"
+    },
+    {
+      "name": "并发回传错误率",
+      "ok": true,
+      "detail": "0.0000% ≤ 1%"
+    },
+    {
+      "name": "受理接口错误率",
+      "ok": true,
+      "detail": "0.0000% ≤ 1%"
+    },
+    {
+      "name": "首屏渲染不塌",
+      "ok": true,
+      "detail": "首屏出数 475.44 ms · 表格 100 行（≤200）· 可交互 是"
+    },
+    {
+      "name": "200 行分页生效",
+      "ok": true,
+      "detail": "在途 1205 条 · 每页 200 行 · 本页 200 行 · 共 7 页"
+    }
+  ],
+  "verdict": "全部门槛通过：受理台在真实量级下不塌。",
+  "notes": [
+    "准入上限在压测口径里放开到 1200 条（`BLOOD_ADMISSION_CAPACITY`）。不放开的话第 201 条会被**产品自己的**准入闸门拒收——那是运营口径，不是压测失败。",
+    "床旁回传的生产入口是**投递目录**（共享盘丢表），没有 HTTP 写入口，所以并发回传压的是受理台**服务层**：同一个 app 实例、同一个落库引擎、同一份事件链；HTTP 层另由 A 段的受理 QPS 覆盖。",
+    "**引擎口径**：这一跑用的是 PostgreSQL（生产库口径，见 spec.md「进程」一节）。同一份代码在 SQLite 上写并发会被**单写者**串行化，两个数字的差别就是「库口径」的差别——院内上生产时按这一组数看。",
+    "首屏采集时负载仍在跑（是），采集期间的负载是**一直往受理接口打新的用血申请**——真接口、真落库、真事件链，总览表也真在动（不是拿同一批表重投糊弄：重投会命中幂等键，负载会越跑越轻）。"
+  ]
+}

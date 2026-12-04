@@ -1,0 +1,26 @@
+# 临床用血审核闭环系统 · 运行依赖
+# 安装：python -m pip install -r requirements.txt
+# 说明：受理回放（python -m blood_audit.cli replay）只用标准库即可跑通；
+#       常驻受理台与出站回写需要下面这组服务侧依赖。
+
+fastapi>=0.110          # 常驻受理台的 HTTP 框架（路由、依赖注入、OpenAPI）
+uvicorn>=0.27           # ASGI 服务器，承载受理台进程
+sqlalchemy>=2.0         # 事件链与袋链落库（生产 PostgreSQL / 开发 SQLite）
+pydantic>=2.6           # 统一袋链与接口出入参的结构校验
+httpx>=0.27             # 出站 HTTP 客户端（FHIR 拉取 / EMR 写回 / 院内消息 webhook）
+prometheus-client>=0.20 # 队列深度 / 超时率 / 通道失败率 / 回写积压四类指标
+openpyxl>=3.1           # 床旁 xlsx 投递表读取 + 《临床用血审核记录》导出
+pyyaml>=6.0             # 版本化配置（只读视图列名映射 sql_mapping.yaml、环节配置 stages.yaml）
+python-dateutil>=2.9    # 宽松日期解析的兜底（严格口径仍走自有解析器）
+psycopg[binary]>=3.1    # PostgreSQL 驱动（生产落库用；连 SQLite 的开发与测试环境可忽略这一条）
+
+# 测试
+pytest>=8.0
+pytest-asyncio>=0.23
+
+# 开发期可选（不进生产依赖；装不装都不影响受理台运行）：
+#   playwright —— 采集真实界面截图、压测期间的真渲染首屏
+#                 pip install playwright && python3 -m playwright install chromium
+#   pgserver   —— 规模压测按**生产库口径**跑（内嵌 PostgreSQL）
+#                 pip install pgserver
+

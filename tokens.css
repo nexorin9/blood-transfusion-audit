@@ -1,0 +1,145 @@
+/* ============================================================================
+ * tokens.css —— 临床用血审核闭环系统 · 设计令牌（唯一真源）
+ * ----------------------------------------------------------------------------
+ * 硬约束：uis/UI_BASELINE.md
+ *   1. 令牌先行：颜色、字号、间距、圆角、阴影、动效时长一律走自定义属性；
+ *      组件层（src/blood_audit/web/styles.css）不得出现裸色值与裸字号。
+ *   2. 一屏一个主角：受理台主屏只有「未闭环袋次总览表」一个主角。
+ *   3. 七态齐备：默认/悬停/按下/焦点可见/禁用/加载/空与错。
+ *
+ * 本文件按 UI_BASELINE 第二节至第六节逐节落位；取值依据见 docs/DESIGN.md。
+ * 与 design-system/default/（cf_ui_ref.py 自动生成的原始提案）冲突时以本文件为准：
+ * 自动提案带 Google Fonts 外链与橙色 CTA，均不适合院内离线场景，已整体改写。
+ *
+ * 允许的裸值例外：0、1px、100%。
+ * ========================================================================== */
+
+:root {
+  /* === 1. 中性层（先建中性色，再叠主色与语义色） ====================== */
+  --color-bg-page: #F7F8F8;          /* 页面背景：比纯白柔和，长时间看不刺眼 */
+  --color-bg-card: #FFFFFF;          /* 卡片背景：靠 hairline 分层，不靠大色块 */
+  --color-bg-subtle: #F2F4F5;        /* 表头、行悬停底色 */
+  --color-bg-sunken: #FBFCFC;        /* 空态区块底色 */
+  --color-border: #E3E7EA;           /* 分隔线 1px */
+  --color-border-strong: #CFD6DA;     /* 表头下沿、输入框描边 */
+  --color-text: #1A1F24;             /* 主文字：不用纯黑 */
+  --color-text-muted: #5B6670;       /* 次要文字：说明、时间、来源 */
+  --color-text-placeholder: #98A2AC; /* 仅 placeholder 与禁用态 */
+  --color-text-inverse: #FFFFFF;
+
+  /* === 2. 主色（一个）：机构深青，只用于主按钮、选中态、关键数据 ========= */
+  --color-primary: #0F5C6B;
+  --color-primary-hover: #0C4B58;
+  --color-primary-active: #093D48;
+  --color-primary-soft: #E6F2F4;     /* 选中行底、主色标签底 */
+  --color-on-primary: #FFFFFF;
+
+  /* === 3. 语义四色（状态专用，不得挪用为装饰） ========================== */
+  --color-danger: #B42318;           /* 违规、失败、必须处理 */
+  --color-danger-hover: #912018;
+  --color-danger-soft: #FEF3F2;
+  --color-on-danger: #FFFFFF;
+
+  --color-warning: #B54708;          /* 待确认、临界 */
+  --color-warning-hover: #933C06;
+  --color-warning-soft: #FFFAEB;
+  --color-on-warning: #FFFFFF;
+
+  --color-success: #067647;          /* 通过、已闭环 */
+  --color-success-hover: #055E39;
+  --color-success-soft: #ECFDF3;
+  --color-on-success: #FFFFFF;
+
+  --color-info: #175CD3;             /* 提示、说明 */
+  --color-info-hover: #1249AB;
+  --color-info-soft: #EFF8FF;
+  --color-on-info: #FFFFFF;
+
+  /* === 4. 交互层 ========================================================= */
+  --color-ring: #0F5C6B;             /* 焦点环，与相邻色对比 ≥3:1 */
+  --color-selection: #E6F2F4;        /* 文本选中底色 */
+  --color-transparent: transparent;   /* 幽灵按钮与默认边框的透明底 */
+  --color-overlay: rgba(26, 31, 36, 0.45); /* 模态遮罩 */
+  --color-shadow-tint: rgba(26, 31, 36, 0.12);
+
+  /* === 5. 字体族（中文系统栈，不联网加载；院内网出不去） ================ */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+               "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* === 6. 字号阶梯（界面密度高于内容站，基数 14；Web 端一律用 rem） ====== */
+  --text-2xs: 0.6875rem;   /* 11px 辅助标记、单位、坐标轴标签 */
+  --text-xs: 0.75rem;      /* 12px 表头、辅助说明、标签 */
+  --text-sm: 0.8125rem;    /* 13px 表格正文、紧凑列表 */
+  --text-base: 0.875rem;   /* 14px 正文、表单、按钮 */
+  --text-lg: 1rem;         /* 16px 区块标题、强调正文 */
+  --text-xl: 1.25rem;      /* 20px 页面内小节标题 */
+  --text-2xl: 1.625rem;    /* 26px 页面主标题 */
+  --text-3xl: 2rem;        /* 32px 概览数字 */
+
+  /* === 7. 行高与字重（只用 400/500/600，700 以上在中文里会糊） ========== */
+  --leading-tight: 1.25;   /* 标题 */
+  --leading-normal: 1.5;   /* 正文 */
+  --leading-table: 1.35;   /* 表格 */
+  --leading-number: 1.1;   /* 数字卡片 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* === 8. 间距栅格（4 为基数，8 为主格） ================================= */
+  --space-1: 4px;    /* 图标与文字间距 */
+  --space-2: 8px;    /* 相邻控件、紧凑单元格 */
+  --space-3: 12px;   /* 表单行内间距 */
+  --space-4: 16px;   /* 卡片内边距、常规区块间距 */
+  --space-5: 20px;   /* 宽松卡片内边距、页面边距 */
+  --space-6: 24px;   /* 区块之间 */
+  --space-8: 32px;   /* 大区块之间 */
+  --space-10: 40px;  /* 页面顶部留白 */
+  --space-12: 64px;  /* 顶栏之下：提示条挂这里，不压住顶栏与筛选行 */
+
+  /* === 9. 圆角 =========================================================== */
+  --radius-sm: 4px;   /* 徽章、小控件 */
+  --radius-md: 6px;   /* 按钮、输入框 */
+  --radius-lg: 8px;   /* 卡片 */
+  --radius-xl: 12px;  /* 模态、抽屉 */
+  --radius-pill: 999px;
+
+  /* === 10. 阴影（卡片 / 浮层 / 模态 三级） ============================== */
+  --shadow-card: 0 1px 2px rgba(26, 31, 36, 0.06);
+  --shadow-raised: 0 2px 8px rgba(26, 31, 36, 0.08);
+  --shadow-overlay: 0 8px 24px rgba(26, 31, 36, 0.12);
+  --shadow-modal: 0 16px 48px rgba(26, 31, 36, 0.18);
+  --shadow-focus: 0 0 0 3px rgba(15, 92, 107, 0.18);
+
+  /* === 11. 动效（四档时长 + 三条缓动；位移不超过 24px） ================== */
+  --dur-1: 120ms;   /* 按钮按下、勾选、状态徽章切换 */
+  --dur-2: 180ms;   /* 行悬停、tooltip、展开 */
+  --dur-3: 240ms;   /* 面板、抽屉、弹窗 */
+  --dur-4: 320ms;   /* 路由切换、视图过渡 */
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: ease-in-out;
+
+  /* === 12. 布局尺寸 ====================================================== */
+  --sidebar-width: 240px;      /* 左侧栏固定宽 */
+  --content-max: 1280px;       /* 内容区最大宽 */
+  --drawer-width: 480px;       /* 详情抽屉 */
+  --row-height: 36px;          /* 标准表格行高 */
+  --row-height-compact: 32px;  /* 紧凑表格行高 */
+  --row-height-clickable: 44px;/* 可点击行高 */
+  --thead-height: 40px;        /* 表头高 */
+  --control-height-sm: 32px;
+  --control-height: 36px;
+  --control-height-lg: 44px;
+  --icon-size-sm: 14px;
+  --icon-size: 16px;
+  --icon-size-lg: 20px;
+  --col-truncate: 180px;      /* 表格长文本列的截断宽度 */
+
+  /* === 13. 层级 ========================================================== */
+  --z-base: 0;
+  --z-sticky: 100;   /* 粘性表头 */
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>输血科受理台 · 临床用血审核闭环系统</title>
+  <meta name="description" content="临床用血审核闭环系统 · 输血科受理台：在途袋次总览、九环节时间线与漏环告警。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#console-main">跳到在途袋次总览</a>
+
+  <!-- ===================== 顶栏：一屏一个主角 ===================== -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__mark" aria-hidden="true">
+        <svg class="icon icon--lg"><use href="icons.svg#icon-droplet"></use></svg>
+      </span>
+      <span class="topbar__title">临床用血审核闭环系统</span>
+      <span class="badge badge--neutral topbar__role">输血科 · 受理台</span>
+    </div>
+    <div class="topbar__actions">
+      <button type="button" class="btn btn--sm btn--ghost" id="btn-refresh" data-loading="btn--loading">
+        <span class="icon-slot">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#icon-refresh-cw"></use></svg>
+          刷新
+        </span>
+      </button>
+      <button type="button" class="btn btn--sm btn--primary" id="btn-export">
+        <span class="icon-slot">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#icon-download"></use></svg>
+          导出审核记录
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== 主区：总览表是唯一主角 ===================== -->
+  <main class="console" id="console-main">
+    <section class="console__main" aria-labelledby="overview-title">
+      <div class="toolbar">
+        <div class="toolbar__lead">
+          <h1 class="toolbar__title" id="overview-title">在途袋次</h1>
+          <span class="toolbar__count"><span class="num num--sans" id="overview-count">—</span> 个未闭环</span>
+        </div>
+
+        <div class="toolbar__filters">
+          <div class="field field--inline">
+            <label class="field__label" for="filter-search">袋号 / 申请单号</label>
+            <span class="searchbox">
+              <svg class="icon icon--sm searchbox__icon" aria-hidden="true"><use href="icons.svg#icon-search"></use></svg>
+              <input class="field__control searchbox__control" id="filter-search" type="search" placeholder="输入袋号或申请单号" autocomplete="off" />
+            </span>
+          </div>
+          <div class="field field--inline">
+            <label class="field__label" for="filter-dept">申请科室</label>
+            <select class="field__control" id="filter-dept">
+              <option value="">全部科室</option>
+            </select>
+          </div>
+          <div class="field field--inline">
+            <label class="field__label" for="filter-state">状态</label>
+            <select class="field__control" id="filter-state">
+              <option value="">全部状态</option>
+              <option value="待认领">待认领</option>
+              <option value="在途">在途</option>
+              <option value="待确认">待确认</option>
+              <option value="已挂起">已挂起（等裁定）</option>
+              <option value="已超时">已超时</option>
+              <option value="不良反应">不良反应处置中</option>
+              <option value="已闭环">已闭环</option>
+              <option value="已作废">已作废</option>
+            </select>
+          </div>
+          <div class="field field--inline">
+            <label class="field__label" for="filter-remaining">剩余时限</label>
+            <select class="field__control" id="filter-remaining">
+              <option value="">全部时限</option>
+              <option value="15">15 分钟内</option>
+              <option value="30">30 分钟内</option>
+              <option value="60">1 小时内</option>
+              <option value="120">2 小时以上</option>
+              <option value="overdue">已超时</option>
+            </select>
+          </div>
+          <div class="field field--inline">
+            <label class="field__label" for="filter-sort">排序</label>
+            <select class="field__control" id="filter-sort">
+              <option value="remaining">按剩余时限</option>
+              <option value="requested_at">按申请时间</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn--sm btn--ghost" id="btn-clear-filters">
+            <span class="icon-slot">
+              <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#icon-x"></use></svg>
+              清空筛选
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card card--table" data-view="data">
+        <header class="card__header">
+          <h2 class="card__title">未闭环袋次总览</h2>
+          <div class="card__tools">
+            <span class="card__meta" id="overview-meta">按剩余时限升序 · 每页 100 条</span>
+          </div>
+        </header>
+
+        <!-- 默认态：有数据 -->
+        <div class="panel panel--data" data-panel="data">
+          <div class="table-scroll">
+            <table class="table table--console">
+              <caption class="visually-hidden">未闭环用血袋次总览：袋号、申请单号、当前环节、责任人、剩余时限、状态与可执行动作</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="col-bag">袋号</th>
+                  <th scope="col" class="col-request">申请单号</th>
+                  <th scope="col" class="col-stage">当前环节</th>
+                  <th scope="col" class="col-owner">责任人</th>
+                  <th scope="col" class="cell-num">剩余时限</th>
+                  <th scope="col" class="col-state">状态</th>
+                  <th scope="col" class="col-action">动作</th>
+                </tr>
+              </thead>
+              <tbody id="chain-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 加载态：骨架行 + 说明在等哪一环 -->
+        <div class="panel panel--loading" data-panel="loading" hidden>
+          <div class="skeleton-table" role="status" aria-live="polite">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+          <p class="panel__note">正在取在途袋次：等正式接口与床旁投递表两路取数返回…</p>
+        </div>
+
+        <!-- 空态：给下一步动作，不留白屏 -->
+        <div class="panel panel--empty" data-panel="empty" hidden>
+          <div class="state">
+            <span class="state__icon">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="icons.svg#icon-inbox"></use></svg>
+            </span>
+            <p class="state__title" id="empty-title">当前没有未闭环的用血单</p>
+            <p class="state__desc" id="empty-desc">新的用血申请到达时会自动出现在这里第一行。床旁投递表丢进 data/inbox/ 也会立即受理。</p>
+            <p class="state__action">
+              <button type="button" class="btn btn--sm btn--ghost" id="empty-recent-closed">查看最近已闭环</button>
+              <button type="button" class="btn btn--sm btn--ghost" id="empty-drill">打开演练模式</button>
+            </p>
+          </div>
+        </div>
+
+        <!-- 错态：说清错在哪、接下来怎么办，并给降级通道 -->
+        <div class="panel panel--error" data-panel="error" hidden>
+          <div class="state state--error">
+            <span class="state__icon">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="icons.svg#icon-wifi-off"></use></svg>
+            </span>
+            <p class="state__title" id="error-title">未能连上受理台接口</p>
+            <p class="state__desc" id="error-detail">取数失败，请把下面的信息发给信息科接口岗。</p>
+            <p class="state__meta" id="error-meta">最后成功时间 — · 已连续失败 0 次</p>
+            <p class="state__action" id="error-actions">
+              <button type="button" class="btn btn--primary btn--sm" data-error-action="retry">重试</button>
+              <button type="button" class="btn btn--sm btn--ghost" data-error-action="contact-it">联系信息科</button>
+            </p>
+          </div>
+        </div>
+
+        <footer class="pager">
+          <span class="pager__info" id="pager-info">第 1 / 1 页 · 共 0 条 · 每页 100 条</span>
+          <span class="pager__controls">
+            <button type="button" class="btn btn--sm btn--ghost" id="pager-prev" disabled>上一页</button>
+            <button type="button" class="btn btn--sm btn--ghost" id="pager-next" disabled>下一页</button>
+          </span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ===================== 侧栏：时间线与告警（附属，不与总览表争主角） ===================== -->
+    <aside class="console__side" aria-label="袋次详情与告警">
+      <section class="card" aria-labelledby="timeline-title">
+        <header class="card__header">
+          <h2 class="card__title" id="timeline-title">环节时间线</h2>
+          <span class="card__meta" id="timeline-meta">选一条袋次</span>
+        </header>
+        <div class="card__body">
+          <p class="notice notice--danger" id="sentinel-notice" hidden>
+            <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#icon-wifi-off"></use></svg>
+            <span id="sentinel-notice-text"></span>
+          </p>
+          <ol class="timeline" id="timeline">
+            <li class="timeline__empty">在左侧总览表点一条袋次，这里显示它的九个环节走到哪了。</li>
+          </ol>
+          <p class="timeline__foot text-muted" id="timeline-foot">环节清单由 chain/stages.yaml 版本化配置驱动（九环节 + 作废与不良反应两条旁路）。</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="anchor-title">
+        <header class="card__header">
+          <h2 class="card__title" id="anchor-title">原文依据</h2>
+          <span class="card__meta" id="anchor-meta">—</span>
+        </header>
+        <div class="card__body">
+          <ul class="anchors" id="anchors">
+            <li class="anchors__empty">点开一条判定，这里显示它落在原始记录的哪一行、哪一栏。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="alert-title">
+        <header class="card__header">
+          <h2 class="card__title" id="alert-title">告警</h2>
+          <span class="card__meta" id="alert-meta">0 条未处理</span>
+        </header>
+        <div class="card__body">
+          <ul class="alerts" id="alerts">
+            <li class="alerts__empty">暂无漏环告警。某一环超了时，这里会当场报到责任科室。</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ===================== 底部状态条 ===================== -->
+  <footer class="statusbar">
+    <span class="statusbar__item" id="status-channel">
+      <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#icon-activity"></use></svg>
+      <span id="status-channel-text">实时通道：连接中</span>
+    </span>
+    <span class="statusbar__item statusbar__item--alert" id="status-reconnect" hidden>
+      <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#icon-wifi-off"></use></svg>
+      <span id="status-reconnect-text">实时通道已断开，正在重连，第 1 次</span>
+      <button type="button" class="btn btn--xs btn--ghost" id="btn-reconnect">立即重连</button>
+    </span>
+    <span class="statusbar__item">事件序号 <span class="num" id="status-seq">0</span></span>
+    <span class="statusbar__item">最后成功 <span class="num" id="status-last">—</span></span>
+    <span class="statusbar__item statusbar__item--muted" id="status-mode">取数形态：—</span>
+    <span class="statusbar__item statusbar__item--muted" id="status-health">取数通道：—</span>
+    <span class="statusbar__item statusbar__item--muted" id="status-writeback">
+      <svg class="icon icon--sm" aria-hidden="true"><use href="icons.svg#icon-clock"></use></svg>
+      <span id="status-writeback-text">写回积压：—</span>
+    </span>
+  </footer>
+
+  <!-- 顶部提示条容器（行内提示之外的统一出口） -->
+  <div class="toast-host" id="toast-host" role="status" aria-live="polite"></div>
+
+  <!-- 界面自检条：给回归用的人工入口，不属于业务界面 -->
+  <div class="selfcheck">
+    <span class="selfcheck__label">界面自检（回归用）</span>
+    <div class="segmented" role="group" aria-label="总览视图状态">
+      <button type="button" class="segmented__item is-active" data-view-target="data">有数据</button>
+      <button type="button" class="segmented__item" data-view-target="loading">加载中</button>
+      <button type="button" class="segmented__item" data-view-target="empty">空态</button>
+      <button type="button" class="segmented__item" data-view-target="error">错态</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

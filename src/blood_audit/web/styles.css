@@ -1,0 +1,1566 @@
+/* ============================================================================
+ * styles.css —— 临床用血审核闭环系统 · 基础样式层
+ * ----------------------------------------------------------------------------
+ * 本文件只做「基础层 + 通用控件」；受理台主屏骨架与七态在 Phase 4 任务 3 补齐。
+ *
+ * 纪律（uis/UI_BASELINE.md 第一条）：
+ *   除 0、1px、100% 外，本文件不出现任何裸色值与裸字号，一律 var(--token)。
+ *   令牌真源在项目根 tokens.css，服务端需把该文件挂在 /tokens.css 上。
+ * ========================================================================== */
+
+/* 令牌从站点根取：受理台由 FastAPI 挂在 /console/ 下，样式表里的相对路径
+ * 会被 /console/ 前缀带偏，因此这里用站点绝对路径 /tokens.css——服务端有同名
+ * 路由把项目根的 tokens.css 送出来（见 serve.py）。 */
+@import url("/tokens.css");
+
+/* === 1. 基础重置 ======================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  font-weight: var(--weight-regular);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-semibold);
+}
+
+h2 {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-semibold);
+}
+
+h3 {
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-semibold);
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--color-info);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* === 2. 焦点可见（禁止 outline:none 了事） ============================== */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
+  transition: transform var(--dur-2) var(--ease-enter);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* === 3. 动效降级（功能不丢，只停动效） ================================= */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === 4. 图标（Lucide 内联雪碧图，尺寸随字号走；emoji 不得作图标） ===== */
+.icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex: none;
+  stroke-width: 2;
+  vertical-align: -0.125em;
+}
+
+.icon--sm {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.icon--lg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+.icon-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* === 5. 通用工具类 ====================================================== */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.num--sans {
+  font-family: var(--font-sans);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-xs {
+  font-size: var(--text-xs);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* === 6. 按钮（四态：默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载） ========= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-transparent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-move),
+              border-color var(--dur-2) var(--ease-move),
+              box-shadow var(--dur-1) var(--ease-move),
+              transform var(--dur-1) var(--ease-move);
+}
+
+.btn:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  color: var(--color-text-placeholder);
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  background-color: var(--color-primary-active);
+}
+
+.btn--danger {
+  background-color: var(--color-danger);
+  color: var(--color-on-danger);
+  border-color: var(--color-danger);
+}
+
+.btn--danger:hover {
+  background-color: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+}
+
+.btn--ghost {
+  background-color: var(--color-transparent);
+  border-color: var(--color-border-strong);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.btn--sm {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.btn--lg {
+  height: var(--control-height-lg);
+  padding: 0 var(--space-5);
+}
+
+.btn--loading {
+  color: transparent;
+  pointer-events: none;
+  position: relative;
+}
+
+.btn--loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: 2px solid var(--color-on-primary);
+  border-top-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: btn-spin var(--dur-4) linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* === 7. 状态徽章（颜色 + 图标 + 文字三重表达，不靠颜色单独承载含义） ==== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+  height: var(--control-height-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-transparent);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge--danger {
+  background-color: var(--color-danger-soft);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.badge--warning {
+  background-color: var(--color-warning-soft);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.badge--success {
+  background-color: var(--color-success-soft);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.badge--info {
+  background-color: var(--color-info-soft);
+  border-color: var(--color-info);
+  color: var(--color-info);
+}
+
+.badge--neutral {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+/* === 8. 卡片 ============================================================ */
+.card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.card__body {
+  padding: var(--space-4) var(--space-5);
+}
+
+.card__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* === 9. 表格（核查类产品的主界面） ===================================== */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-table);
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  height: var(--thead-height);
+  padding: 0 var(--space-3);
+  background-color: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  height: var(--row-height);
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover td {
+  background-color: var(--color-bg-subtle);
+}
+
+.table tbody tr[aria-selected="true"] td {
+  background-color: var(--color-primary-soft);
+}
+
+.table .cell-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.table .cell-truncate {
+  max-width: var(--col-truncate);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* === 10. 表单（label 常驻，不用 placeholder 当 label） ================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field__label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.field__control {
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+}
+
+.field__control:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.field__control[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+}
+
+.field__hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+}
+
+/* === 11. 三态：加载 / 空 / 错 ========================================== */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.state__icon {
+  color: var(--color-text-placeholder);
+}
+
+.state__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.state__desc {
+  max-width: 60ch;
+  font-size: var(--text-sm);
+}
+
+.state--error .state__icon {
+  color: var(--color-danger);
+}
+
+.state__action {
+  margin-top: var(--space-1);
+}
+
+.skeleton-row {
+  height: var(--row-height);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-subtle);
+}
+
+/* === 12. toast（顶部提示条，最多三条） ==================================
+ * 放在**顶部**而不是底部：顶部紧挨着标题栏，刚发生的事从上方压下来，
+ * 眼睛不用往下找。同一时刻最多三条——提示是流水，留档就成噪声了。
+ */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: var(--space-10);
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 60ch;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  box-shadow: var(--shadow-overlay);
+  font-size: var(--text-sm);
+  transform: translateX(-50%);
+  animation: toast-enter var(--dur-3) var(--ease-enter);
+}
+
+.toast__text {
+  color: var(--color-text);
+}
+
+.toast--danger {
+  border-color: var(--color-danger);
+}
+
+.toast--danger .icon {
+  color: var(--color-danger);
+}
+
+.toast--success {
+  border-color: var(--color-success);
+}
+
+.toast--success .icon {
+  color: var(--color-success);
+}
+
+.toast--warning {
+  border-color: var(--color-warning);
+}
+
+.toast--warning .icon {
+  color: var(--color-warning);
+}
+
+.toast--info .icon {
+  color: var(--color-info);
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-1 * var(--space-2)));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* === 13. 受理台主屏布局 ==================================================
+ * 布局取医院纸质交班本的结构：左列「谁接了、几点、还剩多久」的格子，
+ * 右列是原文与签字位。一屏一个主角：在途袋次总览表占最大视觉权重，
+ * 侧栏（时间线 + 告警）是它的附属，不做成第二个同权重区块。
+ * ======================================================================== */
+
+/* --- 13.1 顶栏 --- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.topbar__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.topbar__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.topbar__role {
+  flex: none;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+/* --- 13.2 主区栅格 --- */
+.console {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--drawer-width);
+  align-items: start;
+  gap: var(--space-5);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+
+.console__main {
+  min-width: 0;
+}
+
+.console__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* --- 13.3 工具条（标题 + 筛选 + 视图态切换） --- */
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.toolbar__lead {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.toolbar__title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+.toolbar__count {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.toolbar__filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.field--inline {
+  gap: var(--space-1);
+}
+
+.searchbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.searchbox__icon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--color-text-placeholder);
+  pointer-events: none;
+}
+
+.searchbox__control {
+  padding-left: var(--space-8);
+  width: 12rem;
+  min-width: 10rem;
+}
+
+/* --- 13.4 视图态切换（骨架自检用） --- */
+.segmented {
+  display: inline-flex;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-subtle);
+}
+
+.segmented__item {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-transparent);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-transparent);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-move),
+              color var(--dur-2) var(--ease-move);
+}
+
+.segmented__item:hover {
+  color: var(--color-text);
+}
+
+.segmented__item.is-active {
+  background-color: var(--color-bg-card);
+  border-color: var(--color-border-strong);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-card);
+}
+
+/* --- 13.5 总览表卡片与视图面板 --- */
+.card--table {
+  overflow: hidden;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel--data {
+  display: block;
+}
+
+.panel__note {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-height: 62vh;
+}
+
+.table--console {
+  /* 七列在 1440 档必须整屏可见；窄档才允许横向滚动 */
+  min-width: 44rem;
+}
+
+.table--console .col-bag {
+  width: 9rem;
+}
+
+.table--console .col-request {
+  width: 8.5rem;
+}
+
+.table--console .col-stage {
+  width: 9.5rem;
+}
+
+.table--console .col-owner {
+  width: 10rem;
+  white-space: nowrap;
+}
+
+.table--console .col-state {
+  width: 6rem;
+}
+
+.table--console .col-action {
+  width: 5rem;
+}
+
+.table--console tbody td {
+  height: var(--row-height-clickable);
+}
+
+.row--overdue td {
+  background-color: var(--color-danger-soft);
+}
+
+.row--overdue:hover td {
+  background-color: var(--color-danger-soft);
+}
+
+.row--closed td {
+  color: var(--color-text-muted);
+}
+
+.num--danger {
+  color: var(--color-danger);
+  font-weight: var(--weight-medium);
+}
+
+/* --- 13.6 分页 --- */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-card);
+}
+
+.pager__info {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.pager__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --- 13.7 环节时间线 --- */
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--icon-size) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-2) 0 var(--space-3);
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--icon-size) / 2);
+  top: var(--space-6);
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-border);
+}
+
+.timeline__item:last-child::before {
+  display: none;
+}
+
+.timeline__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  color: var(--color-text-placeholder);
+}
+
+.timeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.timeline__stage {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.timeline__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.timeline__note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.timeline__item.is-done .timeline__marker {
+  color: var(--color-success);
+}
+
+.timeline__item.is-active .timeline__marker {
+  color: var(--color-info);
+}
+
+.timeline__item.is-active .timeline__stage {
+  color: var(--color-info);
+}
+
+.timeline__item.is-overdue .timeline__marker {
+  color: var(--color-danger);
+}
+
+.timeline__item.is-overdue .timeline__stage,
+.timeline__item.is-overdue .timeline__note {
+  color: var(--color-danger);
+}
+
+.timeline__item.is-branch {
+  border-top: 1px dashed var(--color-border-strong);
+  padding-top: var(--space-3);
+}
+
+.timeline__item.is-branch .timeline__marker {
+  color: var(--color-text-muted);
+}
+
+.timeline__foot {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-2xs);
+}
+
+/* --- 13.8 告警区 --- */
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.alerts__item {
+  display: grid;
+  grid-template-columns: var(--icon-size) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-left-width: 2px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+}
+
+.alerts__item--danger {
+  border-left-color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+}
+
+.alerts__item--warning {
+  border-left-color: var(--color-warning);
+  background-color: var(--color-warning-soft);
+}
+
+.alerts__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-danger);
+}
+
+.alerts__item--warning .alerts__icon {
+  color: var(--color-warning);
+}
+
+.alerts__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.alerts__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.alerts__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* --- 13.9 底部状态条 --- */
+.statusbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-card);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.statusbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.statusbar__item--muted {
+  color: var(--color-text-placeholder);
+}
+
+/* === 14. 七态对照台（骨架自检区） ========================================= */
+.stateboard {
+  max-width: var(--content-max);
+  margin: 0 auto var(--space-8);
+  padding: var(--space-5);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-card);
+}
+
+.stateboard__header {
+  margin-bottom: var(--space-4);
+}
+
+.stateboard__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.stateboard__desc {
+  margin-top: var(--space-2);
+  max-width: 90ch;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.stateboard__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--col-truncate), 1fr));
+  gap: var(--space-3);
+}
+
+.statecell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-page);
+}
+
+.statecell--wide {
+  grid-column: span 2;
+}
+
+.statecell__label {
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.statecell__body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.statecell__body--stack {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 悬停与按下是交互态，静态样张里用同款类把状态固定下来供截图核对 */
+.is-hover-demo {
+  background-color: var(--color-bg-subtle);
+}
+
+.is-press-demo {
+  transform: translateY(1px);
+  box-shadow: none;
+  background-color: var(--color-bg-subtle);
+}
+
+/* --- 14.1 骨架行（加载态表格） --- */
+.skeleton-table {
+  padding: var(--space-2) var(--space-3);
+}
+
+.skeleton-table .skeleton-row {
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-table .skeleton-row:nth-child(1) {
+  width: 92%;
+}
+
+.skeleton-table .skeleton-row:nth-child(2) {
+  width: 86%;
+}
+
+.skeleton-table .skeleton-row:nth-child(3) {
+  width: 88%;
+}
+
+.skeleton-table .skeleton-row:nth-child(4) {
+  width: 74%;
+}
+
+.skeleton-table .skeleton-row:nth-child(5) {
+  width: 80%;
+}
+
+/* === 15. 响应式（1440 / 1024 / 768 三档；不做移动端） =================== */
+@media (max-width: 1440px) {
+  :root {
+    /* 让出宽度给总览表：主角的七列在 1440 档必须整屏可见 */
+    --drawer-width: 400px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .console {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .console__side {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .console__side > .card {
+    flex: 1 1 var(--col-truncate);
+  }
+}
+
+@media (max-width: 768px) {
+  .console {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .topbar {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .topbar__title {
+    font-size: var(--text-base);
+  }
+
+  /* 列优先级：768 档隐藏申请单号与责任人两列，其余横向滚动不塌 */
+  .table--console .col-request,
+  .table--console .col-owner {
+    display: none;
+  }
+
+  .toolbar__filters {
+    width: 100%;
+  }
+
+  .statecell--wide {
+    grid-column: span 1;
+  }
+}
+
+/* === 16. 动效降级（受理台专有：抽屉与新单入场降级为静态） ================ */
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+
+  .is-press-demo {
+    transform: none;
+  }
+}
+
+/* ============================================================================
+ * 17. 受理台主屏（Task 15：真实数据接线）
+ * ----------------------------------------------------------------------------
+ * 本节只补「数据接上来以后才出现」的部件：
+ *   行内变化提示 / 事件闪动 / 原文依据展开块 / 告警空态 / 顶部提示条容器。
+ * 颜色与字号一律走令牌。
+ * ========================================================================== */
+
+/* --- 17.1 卡片副标题（总览表右上角的说明） --- */
+.card__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* --- 17.2 行内变化提示（事件到达后 3 秒淡出） --- */
+.row-hint {
+  display: inline-flex;
+  align-items: center;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-info-soft);
+  color: var(--color-info);
+  font-size: var(--text-2xs);
+  line-height: var(--leading-table);
+  white-space: nowrap;
+}
+
+.row-hint[hidden] {
+  display: none;
+}
+
+/* --- 17.2.1 兜底状态：这一环找过谁、等了多久、有没有升级 --- */
+/* 兜底过程常驻在状态列里：审核岗看的是屏，「找过谁」不该只活在事件链里。 */
+.row-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+  line-height: var(--leading-table);
+  white-space: nowrap;
+}
+
+.row-note--warning {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+/* --- 17.2.2 失联哨兵：通道联系不上的袋次当场标红 --- */
+/* 与「已超时」区分开：那条红是「来不及」，这条红是「联系不上」——
+   前者催人，后者先切备用通道，处置动作不一样。 */
+.row--sentinel td {
+  background-color: var(--color-danger-soft);
+}
+
+.row--sentinel:hover td {
+  background-color: var(--color-danger-soft);
+}
+
+.row--sentinel td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-danger);
+}
+
+.row-note--danger {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.badge--block {
+  display: flex;
+  width: fit-content;
+  margin-top: var(--space-1);
+}
+
+/* 详情抽屉里的哨兵提示：最后成功时间与失败次数当场摆出来。 */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-danger);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+/* --- 17.3 事件闪动：哪一行刚变了，一眼看见 --- */
+@keyframes row-flash {
+  from {
+    background-color: var(--color-primary-soft);
+  }
+  to {
+    background-color: var(--color-transparent);
+  }
+}
+
+.row--flash td {
+  animation: row-flash var(--dur-4) var(--ease-enter);
+}
+
+/* --- 17.4 筛选无结果（不是空态，是筛选太窄） --- */
+.table tbody td.cell-empty {
+  height: var(--row-height-clickable);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* --- 17.5 时间线空态 --- */
+.timeline__empty {
+  padding: var(--space-4) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* --- 17.6 原文依据（每条判定都能点回原始记录的那一行那一栏） --- */
+.anchors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.anchors__empty {
+  padding: var(--space-3) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.anchors__item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  overflow: hidden;
+}
+
+.anchors__item.is-open {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-bg-subtle);
+}
+
+.anchors__toggle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-3);
+  border: none;
+  background-color: var(--color-transparent);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease-move);
+}
+
+.anchors__toggle:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+.anchors__toggle:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}
+
+.anchors__head {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.anchors__label {
+  font-weight: var(--weight-medium);
+}
+
+.anchors__anchor {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+  word-break: break-all;
+}
+
+.anchors__detail {
+  padding: 0 var(--space-3) var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.anchors__detail[hidden] {
+  display: none;
+}
+
+.anchors__text {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+}
+
+/* --- 17.7 告警空态 --- */
+.alerts__empty {
+  padding: var(--space-3) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* --- 17.8 顶部提示条容器（写操作完成给一句反馈） ---
+ * 提示条放**顶部**：紧挨标题栏，刚发生的事从上方压下来，眼睛不用往下找。
+ * pointer-events: none —— 提示条既不挡点击，也不抢焦点（键盘操作的人
+ * 正在按 Tab 时，一条突然出现的浮层不该把焦点拽走）。
+ */
+.toast-host {
+  /* 挂在右上角、顶栏之下：提示条是给「刚刚发生的事」的，不该压住
+     总览表的筛选行——那是这块屏的主角。 */
+  position: fixed;
+  right: var(--space-6);
+  top: var(--space-12);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast-host .toast {
+  position: static;
+  transform: none;
+  animation: none;
+}
+
+/* --- 17.9 界面自检条（回归用的人工入口，不属于业务界面） --- */
+.selfcheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px dashed var(--color-border-strong);
+  background-color: var(--color-bg-page);
+}
+
+.selfcheck__label {
+  font-size: var(--text-2xs);
+  color: var(--color-text-placeholder);
+}
+
+
+/* ============================================================================
+ * 18. 三态打磨与即时反馈（Task 16）
+ * ----------------------------------------------------------------------------
+ * 本节补「数据接上来、动作被拒、通道出事」时才出现的部件：
+ *   错态的账目行 / 行内提示的四种语气 / 实时通道断线提示 / 极小按钮 /
+ *   1024 与 768 两档的列优先级。
+ * 颜色与字号一律走令牌；动效时长一律走 --dur-*，降级时归零。
+ * ========================================================================== */
+
+/* --- 18.1 错态的账目行：最后成功时间 · 已连续失败几次 ------------------ */
+.state__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- 18.2 行内提示的四种语气（颜色 + 语义，不靠颜色单独承载含义） ------ */
+.row-hint--info {
+  background-color: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.row-hint--success {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.row-hint--warning {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.row-hint--danger {
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* --- 18.3 实时通道断线：说清第几次重连，并给一个手动重连 ------------- */
+.statusbar__item--alert {
+  color: var(--color-danger);
+  font-weight: var(--weight-medium);
+}
+
+.statusbar__item--alert[hidden] {
+  display: none;
+}
+
+.statusbar__item--alert .icon {
+  color: var(--color-danger);
+}
+
+/* --- 18.4 极小按钮（状态条里的手动重连） ------------------------------ */
+.btn--xs {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+  font-size: var(--text-xs);
+}
+
+/* --- 18.5 1024 档：侧栏落到下方后，总览表仍要七列可见 ---------------- */
+@media (max-width: 1024px) {
+  /* 列优先级：1024 档先舍「申请单号」（审核岗主要看袋号），其余横向滚动 */
+  .table--console .col-request {
+    display: none;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+  }
+}
+
+/* --- 18.6 768 档：再舍「责任人」，表格横向滚动不塌 -------------------- */
+@media (max-width: 768px) {
+  .table--console .col-owner {
+    display: none;
+  }
+
+  /* 三张侧栏卡片并排放会各占三分之一宽，卡片标题被挤成一列一个字
+     （「环/节/时/间/线」竖着排）。768 档改成竖着叠，宽裕了也更好读。 */
+  .console__side {
+    flex-direction: column;
+  }
+
+  .console__side > .card {
+    flex: 1 1 auto;
+  }
+
+  .state__action {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* --- 18.7 降级：动效全部归零，功能不丢 ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+
+  .row--flash td {
+    animation: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}

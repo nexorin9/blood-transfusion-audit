@@ -1,0 +1,658 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "req-0101",
+        "identifier": [
+          {
+            "system": "http://blood-audit.local/request-no",
+            "value": "BL-2026-0101"
+          }
+        ],
+        "status": "active",
+        "priority": {
+          "text": "常规"
+        },
+        "reasonCode": {
+          "text": "I-13"
+        },
+        "authoredOn": "2026-01-05 07:50",
+        "requester": {
+          "display": "血液内科"
+        },
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/requesting-dept",
+            "valueString": "血液内科"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/emergency",
+            "valueBoolean": false
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "BiologicallyDerivedProduct",
+        "id": "bdp-0101",
+        "identifier": [
+          {
+            "system": "http://blood-audit.local/bag-no",
+            "value": "BT-2026-0101"
+          }
+        ],
+        "productCode": {
+          "text": "E-1234-5678-9012"
+        },
+        "property": [
+          {
+            "code": {
+              "text": "ABO"
+            },
+            "valueCodeableConcept": {
+              "text": "A"
+            }
+          },
+          {
+            "code": {
+              "text": "RhD"
+            },
+            "valueCodeableConcept": {
+              "text": "Positive"
+            }
+          }
+        ],
+        "collection": {
+          "quantity": {
+            "value": 400,
+            "unit": "mL"
+          }
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0101"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0101"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/crossmatch-result",
+            "valueString": "相合"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "BiologicallyDerivedProductDispense",
+        "id": "disp-0101",
+        "identifier": [
+          {
+            "system": "http://blood-audit.local/issue-no",
+            "value": "FF-0101"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pat-0101"
+        },
+        "product": [
+          {
+            "reference": "BiologicallyDerivedProduct/bdp-0101"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0101"
+          }
+        ],
+        "whenHandedOver": "2026-01-05 09:10",
+        "performer": [
+          {
+            "actor": {
+              "display": "S-0102"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0101"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "proc-0101",
+        "status": "completed",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0101"
+          }
+        ],
+        "performedPeriod": {
+          "start": "2026-01-05 10:20",
+          "end": "2026-01-05 11:50"
+        },
+        "performer": [
+          {
+            "actor": {
+              "display": "N-0233"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0101"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/consent-signed-at",
+            "valueDateTime": "2026-01-05 08:00"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/consent-signed-by",
+            "valueString": "S-0431"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/indication-approved-by",
+            "valueString": "S-0431"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/indication-approved-at",
+            "valueDateTime": "2026-01-05 08:40"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/post-management-at",
+            "valueDateTime": "2026-01-05 13:05"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/post-management-by",
+            "valueString": "N-0233"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-0101-1",
+        "status": "final",
+        "code": {
+          "text": "输注速度"
+        },
+        "valueString": "60",
+        "effectiveDateTime": "2026-01-05 11:00",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0101"
+          }
+        ],
+        "performer": [
+          {
+            "actor": {
+              "display": "N-0233"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0101"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-0101-2",
+        "status": "final",
+        "code": {
+          "text": "患者反应"
+        },
+        "valueString": "无",
+        "effectiveDateTime": "2026-01-05 11:10",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0101"
+          }
+        ],
+        "performer": [
+          {
+            "actor": {
+              "display": "N-0233"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0101"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "req-0102",
+        "identifier": [
+          {
+            "system": "http://blood-audit.local/request-no",
+            "value": "BL-2026-0102"
+          }
+        ],
+        "status": "active",
+        "priority": {
+          "text": "常规"
+        },
+        "reasonCode": {
+          "text": "I-13"
+        },
+        "authoredOn": "2026-01-06 08:00",
+        "requester": {
+          "display": "普外科"
+        },
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/requesting-dept",
+            "valueString": "普外科"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/emergency",
+            "valueBoolean": false
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "BiologicallyDerivedProduct",
+        "id": "bdp-0102",
+        "identifier": [
+          {
+            "system": "http://blood-audit.local/bag-no",
+            "value": "BT-2026-0102"
+          }
+        ],
+        "productCode": {
+          "text": "E-1234-5678-9013"
+        },
+        "property": [
+          {
+            "code": {
+              "text": "ABO"
+            },
+            "valueCodeableConcept": {
+              "text": "B"
+            }
+          },
+          {
+            "code": {
+              "text": "RhD"
+            },
+            "valueCodeableConcept": {
+              "text": "Negative"
+            }
+          }
+        ],
+        "collection": {
+          "quantity": {
+            "value": 350,
+            "unit": "mL"
+          }
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0102"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0102"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/crossmatch-result",
+            "valueString": "相合"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "BiologicallyDerivedProductDispense",
+        "id": "disp-0102",
+        "identifier": [
+          {
+            "system": "http://blood-audit.local/issue-no",
+            "value": "FF-0102"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pat-0102"
+        },
+        "product": [
+          {
+            "reference": "BiologicallyDerivedProduct/bdp-0102"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0102"
+          }
+        ],
+        "whenHandedOver": "2026-01-06 09:00",
+        "performer": [
+          {
+            "actor": {
+              "display": "S-0102"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0102"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "proc-0102",
+        "status": "completed",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0102"
+          }
+        ],
+        "performedPeriod": {
+          "start": "2026-01-06 10:00",
+          "end": "2026-01-06 11:30"
+        },
+        "performer": [
+          {
+            "actor": {
+              "display": "N-0234"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0102"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/indication-approved-by",
+            "valueString": "S-0432"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/indication-approved-at",
+            "valueDateTime": "2026-01-06 08:30"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/post-management-at",
+            "valueDateTime": "2026-01-06 12:40"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/post-management-by",
+            "valueString": "N-0234"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-0102-1",
+        "status": "final",
+        "code": {
+          "text": "输注速度"
+        },
+        "valueString": "50",
+        "effectiveDateTime": "2026-01-06 10:40",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0102"
+          }
+        ],
+        "performer": [
+          {
+            "actor": {
+              "display": "N-0234"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0102"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "req-0103",
+        "identifier": [
+          {
+            "system": "http://blood-audit.local/request-no",
+            "value": "BL-2026-0103"
+          }
+        ],
+        "status": "active",
+        "priority": {
+          "text": "常规"
+        },
+        "reasonCode": {
+          "text": "I-13"
+        },
+        "authoredOn": "2026-01-07 07:30",
+        "requester": {
+          "display": "骨科"
+        },
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/requesting-dept",
+            "valueString": "骨科"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/emergency",
+            "valueBoolean": true
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "BiologicallyDerivedProduct",
+        "id": "bdp-0103",
+        "identifier": [
+          {
+            "system": "http://blood-audit.local/bag-no",
+            "value": "BT-2026-0103"
+          }
+        ],
+        "productCode": {
+          "text": "E-1234-5678-9014"
+        },
+        "property": [
+          {
+            "code": {
+              "text": "ABO"
+            },
+            "valueCodeableConcept": {
+              "text": "A"
+            }
+          },
+          {
+            "code": {
+              "text": "RhD"
+            },
+            "valueCodeableConcept": {
+              "text": "Positive"
+            }
+          }
+        ],
+        "collection": {
+          "quantity": {
+            "value": 300,
+            "unit": "mL"
+          }
+        },
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0103"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0103"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/crossmatch-result",
+            "valueString": "相合"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "BiologicallyDerivedProductDispense",
+        "id": "disp-0103",
+        "identifier": [
+          {
+            "system": "http://blood-audit.local/issue-no",
+            "value": "FF-0103"
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pat-0103"
+        },
+        "product": [
+          {
+            "reference": "BiologicallyDerivedProduct/bdp-0103"
+          }
+        ],
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0103"
+          }
+        ],
+        "whenHandedOver": "2026-01-07 08:30",
+        "performer": [
+          {
+            "actor": {
+              "display": "S-0102"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0103"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "proc-0103",
+        "status": "completed",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0103"
+          }
+        ],
+        "performedPeriod": {
+          "start": "2026-01-07 09:40",
+          "end": "2026-01-07 11:00"
+        },
+        "performer": [
+          {
+            "actor": {
+              "display": "N-0235"
+            }
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0103"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/consent-signed-at",
+            "valueDateTime": "2026-01-07 07:50"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/consent-signed-by",
+            "valueString": "S-0433"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/indication-approved-by",
+            "valueString": "S-0433"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/indication-approved-at",
+            "valueDateTime": "2026-01-07 08:10"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/post-management-at",
+            "valueDateTime": "2026-01-07 11:40"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/post-management-by",
+            "valueString": "N-0235"
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AdverseEvent",
+        "id": "ae-0103",
+        "event": {
+          "text": "发热"
+        },
+        "recorded": "2026-01-07 10:20",
+        "basedOn": [
+          {
+            "reference": "ServiceRequest/req-0103"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/bag-no",
+            "valueString": "BT-2026-0103"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/adverse-event-by",
+            "valueString": "N-0235"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/adverse-event-measures",
+            "valueString": "停止输血并对症处理"
+          },
+          {
+            "url": "http://blood-audit.local/fhir/StructureDefinition/adverse-event-outcome",
+            "valueString": "好转"
+          }
+        ]
+      }
+    }
+  ]
+}

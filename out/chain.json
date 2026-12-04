@@ -1,0 +1,1627 @@
+{
+  "summary": {
+    "source": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_088_20261203_011838/blood-transfusion-audit/tests/fixtures/bedside_delivery_dirty.csv",
+    "encoding": "gb18030",
+    "table_title": "输血记录交付单（床旁回传）",
+    "header_lines": 3,
+    "columns": [
+      "袋号",
+      "血型ABO",
+      "血型RhD",
+      "容量(ml)",
+      "配血结果",
+      "发血时间",
+      "输血开始时间",
+      "输血结束时间",
+      "知情同意签署时间",
+      "记录科室",
+      "观察项",
+      "观察值",
+      "观察时间",
+      "记录人"
+    ],
+    "groups": [
+      "血袋信息",
+      "血袋信息",
+      "血袋信息",
+      "血袋信息",
+      "血袋信息",
+      "输血过程",
+      "输血过程",
+      "输血过程",
+      "知情同意与适应证",
+      "知情同意与适应证",
+      "输中观察",
+      "输中观察",
+      "输中观察",
+      "输中观察"
+    ],
+    "missing_columns": [
+      "适应证判断签字",
+      "适应证判断时间"
+    ],
+    "bags": 10,
+    "verdicts": 9,
+    "refusals": 1,
+    "issues": 24,
+    "verdicts_path": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_088_20261203_011838/blood-transfusion-audit/out/verdicts.csv",
+    "refusals_path": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_088_20261203_011838/blood-transfusion-audit/out/refusals.csv",
+    "chain_path": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_088_20261203_011838/blood-transfusion-audit/out/chain.json"
+  },
+  "chains": [
+    {
+      "bag_no": "BT-2026-0001",
+      "bag_no_raw": [
+        "BT-2026-0001"
+      ],
+      "source_rows": [
+        4,
+        5,
+        6
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "BT-2026-0001",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": 400,
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 08:20:00",
+        "procedure_started_at": "2026-01-03 09:10:00",
+        "procedure_ended_at": "2026-01-03 10:05:00",
+        "consent_signed_at": "2026-01-03 08:05:00",
+        "dept": "血液科"
+      },
+      "fields_raw": {
+        "bag_no": "BT-2026-0001",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": "400",
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 08:20",
+        "procedure_started_at": "2026-01-03 09:10",
+        "procedure_ended_at": "2026-01-03 10:05",
+        "consent_signed_at": "2026-01-03 08:05",
+        "dept": "血液科"
+      },
+      "field_rows": {
+        "bag_no": 4,
+        "abo": 4,
+        "rhd": 4,
+        "volume_ml": 4,
+        "crossmatch_result": 4,
+        "issued_at": 4,
+        "procedure_started_at": 4,
+        "procedure_ended_at": 4,
+        "consent_signed_at": 4,
+        "dept": 4
+      },
+      "observations": [
+        {
+          "observation_item": "输血中反应",
+          "observation_value": "无",
+          "observation_at": "2026-01-03 09:40:00",
+          "recorder": "邬护士",
+          "source_row": 5,
+          "patient_ref": ""
+        },
+        {
+          "observation_item": "输血中反应",
+          "observation_value": "无",
+          "observation_at": "2026-01-03 10:00:00",
+          "recorder": "邬护士",
+          "source_row": 6,
+          "patient_ref": ""
+        }
+      ],
+      "issues": [
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "BT-2026-0001",
+          "product_code": "",
+          "abo": "A",
+          "rhd": "RhD+",
+          "collection_volume": 400,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "血液科",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 08:05:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "相容",
+          "issued_at": "2026-01-03 08:20:00",
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 09:10:00",
+          "ended_at": "2026-01-03 10:05:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    },
+    {
+      "bag_no": "BT-2026-0002",
+      "bag_no_raw": [
+        "bt20260002"
+      ],
+      "source_rows": [
+        7,
+        8
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "bt20260002",
+        "abo": "B",
+        "rhd": "RhD-",
+        "volume_ml": 350,
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 09:00:00",
+        "procedure_started_at": "2026-01-03 09:50:00",
+        "procedure_ended_at": "2026-01-03 10:40:00",
+        "consent_signed_at": "2026-01-03 09:20:00",
+        "dept": "普外科"
+      },
+      "fields_raw": {
+        "bag_no": "bt20260002",
+        "abo": "B",
+        "rhd": "RhD-",
+        "volume_ml": "350",
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 09:00",
+        "procedure_started_at": "2026-01-03 09:50",
+        "procedure_ended_at": "2026-01-03 10:40",
+        "consent_signed_at": "2026-01-03 09:20",
+        "dept": "普外科"
+      },
+      "field_rows": {
+        "bag_no": 7,
+        "abo": 7,
+        "rhd": 7,
+        "volume_ml": 7,
+        "crossmatch_result": 7,
+        "issued_at": 7,
+        "procedure_started_at": 7,
+        "procedure_ended_at": 7,
+        "consent_signed_at": 7,
+        "dept": 7
+      },
+      "observations": [
+        {
+          "observation_item": "输血中反应",
+          "observation_value": "轻微发热",
+          "observation_at": "2026-01-03 10:15:00",
+          "recorder": "㑇护士",
+          "source_row": 8,
+          "patient_ref": ""
+        }
+      ],
+      "issues": [
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "BT-2026-0002",
+          "product_code": "",
+          "abo": "B",
+          "rhd": "RhD-",
+          "collection_volume": 350,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "普外科",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 09:20:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "相容",
+          "issued_at": "2026-01-03 09:00:00",
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 09:50:00",
+          "ended_at": "2026-01-03 10:40:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    },
+    {
+      "bag_no": "BT-2026-0003",
+      "bag_no_raw": [
+        "BT 2026 0003"
+      ],
+      "source_rows": [
+        9,
+        10
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "BT 2026 0003",
+        "abo": "O",
+        "rhd": "RhD+",
+        "volume_ml": 300,
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 10:10:00",
+        "procedure_started_at": "2026-01-03 11:00:00",
+        "procedure_ended_at": "2026-01-03 11:50:00",
+        "consent_signed_at": "2026-01-03 11:30:00",
+        "dept": "骨科"
+      },
+      "fields_raw": {
+        "bag_no": "BT 2026 0003",
+        "abo": "O",
+        "rhd": "RhD+",
+        "volume_ml": "300",
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 10:10",
+        "procedure_started_at": "2026-01-03 11:00",
+        "procedure_ended_at": "2026-01-03 11:50",
+        "consent_signed_at": "2026-01-03 11:30",
+        "dept": "骨科"
+      },
+      "field_rows": {
+        "bag_no": 9,
+        "abo": 9,
+        "rhd": 9,
+        "volume_ml": 9,
+        "crossmatch_result": 9,
+        "issued_at": 9,
+        "procedure_started_at": 9,
+        "procedure_ended_at": 9,
+        "consent_signed_at": 9,
+        "dept": 9
+      },
+      "observations": [
+        {
+          "observation_item": "输血中反应",
+          "observation_value": "无",
+          "observation_at": "2026-01-03 11:20:00",
+          "recorder": "李护士",
+          "source_row": 10,
+          "patient_ref": ""
+        }
+      ],
+      "issues": [
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "BT-2026-0003",
+          "product_code": "",
+          "abo": "O",
+          "rhd": "RhD+",
+          "collection_volume": 300,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "骨科",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 11:30:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "相容",
+          "issued_at": "2026-01-03 10:10:00",
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 11:00:00",
+          "ended_at": "2026-01-03 11:50:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    },
+    {
+      "bag_no": "0004",
+      "bag_no_raw": [
+        "0004"
+      ],
+      "source_rows": [
+        11
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "0004",
+        "abo": "AB",
+        "rhd": "RhD+",
+        "volume_ml": 400,
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 11:00:00",
+        "procedure_started_at": "2026-01-03 11:45:00",
+        "procedure_ended_at": "2026-01-03 12:30:00",
+        "consent_signed_at": "2026-01-03 10:50:00",
+        "dept": "ICU"
+      },
+      "fields_raw": {
+        "bag_no": "0004",
+        "abo": "AB",
+        "rhd": "RhD+",
+        "volume_ml": "400",
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 11:00",
+        "procedure_started_at": "2026-01-03 11:45",
+        "procedure_ended_at": "2026-01-03 12:30",
+        "consent_signed_at": "2026-01-03 10:50",
+        "dept": "ICU"
+      },
+      "field_rows": {
+        "bag_no": 11,
+        "abo": 11,
+        "rhd": 11,
+        "volume_ml": 11,
+        "crossmatch_result": 11,
+        "issued_at": 11,
+        "procedure_started_at": 11,
+        "procedure_ended_at": 11,
+        "consent_signed_at": 11,
+        "dept": 11
+      },
+      "observations": [],
+      "issues": [
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "0004",
+          "product_code": "",
+          "abo": "AB",
+          "rhd": "RhD+",
+          "collection_volume": 400,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "ICU",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 10:50:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "相容",
+          "issued_at": "2026-01-03 11:00:00",
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 11:45:00",
+          "ended_at": "2026-01-03 12:30:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    },
+    {
+      "bag_no": "BT-2026-0005",
+      "bag_no_raw": [
+        "BT-2026-0005",
+        "bt 2026 0005"
+      ],
+      "source_rows": [
+        12,
+        13,
+        14
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "BT-2026-0005",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": 400,
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 12:00:00",
+        "procedure_started_at": "2026-01-03 12:40:00",
+        "procedure_ended_at": "2026-01-03 13:20:00",
+        "consent_signed_at": "2026-01-03 11:50:00",
+        "dept": "血液科"
+      },
+      "fields_raw": {
+        "bag_no": "BT-2026-0005",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": "400",
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 12:00",
+        "procedure_started_at": "2026-01-03 12:40",
+        "procedure_ended_at": "2026-01-03 13:20",
+        "consent_signed_at": "2026-01-03 11:50",
+        "dept": "血液科"
+      },
+      "field_rows": {
+        "bag_no": 12,
+        "abo": 12,
+        "rhd": 12,
+        "volume_ml": 12,
+        "crossmatch_result": 12,
+        "issued_at": 12,
+        "procedure_started_at": 12,
+        "procedure_ended_at": 12,
+        "consent_signed_at": 12,
+        "dept": 12
+      },
+      "observations": [
+        {
+          "observation_item": "输血中反应",
+          "observation_value": "无",
+          "observation_at": "2026-01-03 13:05:00",
+          "recorder": "王护",
+          "source_row": 14,
+          "patient_ref": ""
+        }
+      ],
+      "issues": [
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "BT-2026-0005",
+          "product_code": "",
+          "abo": "A",
+          "rhd": "RhD+",
+          "collection_volume": 400,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "血液科",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 11:50:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "相容",
+          "issued_at": "2026-01-03 12:00:00",
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 12:40:00",
+          "ended_at": "2026-01-03 13:20:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    },
+    {
+      "bag_no": "0006",
+      "bag_no_raw": [
+        "0006"
+      ],
+      "source_rows": [
+        15
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "0006",
+        "abo": "A",
+        "rhd": "RhD+",
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 13:00:00",
+        "procedure_started_at": "2026-01-03 13:30:00",
+        "procedure_ended_at": "2026-01-03 14:10:00",
+        "consent_signed_at": "2026-01-03 13:05:00",
+        "dept": "急诊科"
+      },
+      "fields_raw": {
+        "bag_no": "0006",
+        "abo": "A",
+        "rhd": "RhD+",
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 13:00",
+        "procedure_started_at": "2026-01-03 13:30",
+        "procedure_ended_at": "2026-01-03 14:10",
+        "consent_signed_at": "2026-01-03 13:05",
+        "dept": "急诊科"
+      },
+      "field_rows": {
+        "volume_ml": 15,
+        "bag_no": 15,
+        "abo": 15,
+        "rhd": 15,
+        "crossmatch_result": 15,
+        "issued_at": 15,
+        "procedure_started_at": 15,
+        "procedure_ended_at": 15,
+        "consent_signed_at": 15,
+        "dept": 15
+      },
+      "observations": [],
+      "issues": [
+        {
+          "code": "E_ROW_EXTRA_FIELDS",
+          "field_path": "rows[15]",
+          "message": "这一行有 15 个值，表头只有 14 列，多出来的字段按原样丢弃但已记录",
+          "value": "多余字段",
+          "expected": "与表头列数一致",
+          "source_row": 15,
+          "severity": "warn"
+        },
+        {
+          "code": "E_VALUE_EMPTY",
+          "field_path": "bag.volume_ml",
+          "message": "「容量(ml)」是必填项，这一袋没填",
+          "value": "",
+          "expected": "容量(ml)",
+          "source_row": 15,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "0006",
+          "product_code": "",
+          "abo": "A",
+          "rhd": "RhD+",
+          "collection_volume": null,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "急诊科",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 13:05:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "相容",
+          "issued_at": "2026-01-03 13:00:00",
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 13:30:00",
+          "ended_at": "2026-01-03 14:10:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    },
+    {
+      "bag_no": "0007",
+      "bag_no_raw": [
+        "0007"
+      ],
+      "source_rows": [
+        17
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "0007",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": 400,
+        "crossmatch_result": "相容",
+        "procedure_started_at": "2026-01-03 14:30:00",
+        "procedure_ended_at": "2026-01-03 15:10:00",
+        "consent_signed_at": "2026-01-03 14:10:00",
+        "dept": "肿瘤科"
+      },
+      "fields_raw": {
+        "bag_no": "0007",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": "400",
+        "crossmatch_result": "相容",
+        "issued_at": "2026/1/3 14:00",
+        "procedure_started_at": "2026-01-03 14:30",
+        "procedure_ended_at": "2026-01-03 15:10",
+        "consent_signed_at": "2026-01-03 14:10",
+        "dept": "肿瘤科"
+      },
+      "field_rows": {
+        "bag_no": 17,
+        "abo": 17,
+        "rhd": 17,
+        "volume_ml": 17,
+        "crossmatch_result": 17,
+        "issued_at": 17,
+        "procedure_started_at": 17,
+        "procedure_ended_at": 17,
+        "consent_signed_at": 17,
+        "dept": 17
+      },
+      "observations": [],
+      "issues": [
+        {
+          "code": "E_VALUE_FORMAT",
+          "field_path": "issued_at",
+          "message": "期望 ISO8601 时间 YYYY-MM-DD HH:MM，实得 '2026/1/3 14:00'",
+          "value": "2026/1/3 14:00",
+          "expected": "ISO8601 时间 YYYY-MM-DD HH:MM",
+          "source_row": 17,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "0007",
+          "product_code": "",
+          "abo": "A",
+          "rhd": "RhD+",
+          "collection_volume": 400,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "肿瘤科",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 14:10:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "相容",
+          "issued_at": null,
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 14:30:00",
+          "ended_at": "2026-01-03 15:10:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    },
+    {
+      "bag_no": "0008",
+      "bag_no_raw": [
+        "0008"
+      ],
+      "source_rows": [
+        18,
+        19
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "0008",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": 400,
+        "issued_at": "2026-01-03 15:00:00",
+        "procedure_started_at": "2026-01-03 15:40:00",
+        "procedure_ended_at": "2026-01-03 16:20:00",
+        "consent_signed_at": "2026-01-03 15:10:00",
+        "dept": "血液科"
+      },
+      "fields_raw": {
+        "bag_no": "0008",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": "400",
+        "issued_at": "2026-01-03 15:00",
+        "procedure_started_at": "2026-01-03 15:40",
+        "procedure_ended_at": "2026-01-03 16:20",
+        "consent_signed_at": "2026-01-03 15:10",
+        "dept": "血液科"
+      },
+      "field_rows": {
+        "crossmatch_result": 18,
+        "bag_no": 18,
+        "abo": 18,
+        "rhd": 18,
+        "volume_ml": 18,
+        "issued_at": 18,
+        "procedure_started_at": 18,
+        "procedure_ended_at": 18,
+        "consent_signed_at": 18,
+        "dept": 18
+      },
+      "observations": [
+        {
+          "observation_item": "输血中反应",
+          "observation_value": "无",
+          "observation_at": "2026-01-03 16:00:00",
+          "recorder": "㵘护师",
+          "source_row": 19,
+          "patient_ref": ""
+        }
+      ],
+      "issues": [
+        {
+          "code": "E_VALUE_EMPTY",
+          "field_path": "bag.crossmatch_result",
+          "message": "「配血结果」是必填项，这一袋没填",
+          "value": "",
+          "expected": "配血结果",
+          "source_row": 18,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "0008",
+          "product_code": "",
+          "abo": "A",
+          "rhd": "RhD+",
+          "collection_volume": 400,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "血液科",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 15:10:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "",
+          "issued_at": "2026-01-03 15:00:00",
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 15:40:00",
+          "ended_at": "2026-01-03 16:20:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    },
+    {
+      "bag_no": "0009",
+      "bag_no_raw": [
+        "0009"
+      ],
+      "source_rows": [
+        20
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "0009",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": 400,
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 16:00:00",
+        "procedure_started_at": "2026-01-03 16:40:00",
+        "procedure_ended_at": "2026-01-03 17:20:00",
+        "consent_signed_at": "2026-01-03 16:10:00",
+        "dept": "儿科"
+      },
+      "fields_raw": {
+        "bag_no": "0009",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": "400",
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 16:00",
+        "procedure_started_at": "2026-01-03 16:40",
+        "procedure_ended_at": "2026-01-03 17:20",
+        "consent_signed_at": "2026-01-03 16:10",
+        "dept": "儿科"
+      },
+      "field_rows": {
+        "bag_no": 20,
+        "abo": 20,
+        "rhd": 20,
+        "volume_ml": 20,
+        "crossmatch_result": 20,
+        "issued_at": 20,
+        "procedure_started_at": 20,
+        "procedure_ended_at": 20,
+        "consent_signed_at": 20,
+        "dept": 20
+      },
+      "observations": [
+        {
+          "observation_item": "输血中反应",
+          "observation_value": "无",
+          "observation_at": "2026-01-03 17:00:00",
+          "recorder": "孙护",
+          "source_row": 20,
+          "patient_ref": ""
+        }
+      ],
+      "issues": [
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "0009",
+          "product_code": "",
+          "abo": "A",
+          "rhd": "RhD+",
+          "collection_volume": 400,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "儿科",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 16:10:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "相容",
+          "issued_at": "2026-01-03 16:00:00",
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 16:40:00",
+          "ended_at": "2026-01-03 17:20:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    },
+    {
+      "bag_no": "0010",
+      "bag_no_raw": [
+        "0010"
+      ],
+      "source_rows": [
+        21,
+        22
+      ],
+      "source_kind": "file",
+      "degraded": false,
+      "degraded_from": "",
+      "patient_ref": null,
+      "fields": {
+        "bag_no": "0010",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": 400,
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 17:00:00",
+        "procedure_started_at": "2026-01-03 17:40:00",
+        "procedure_ended_at": "2026-01-03 18:10:00",
+        "consent_signed_at": "2026-01-03 16:50:00",
+        "dept": "普外科"
+      },
+      "fields_raw": {
+        "bag_no": "0010",
+        "abo": "A",
+        "rhd": "RhD+",
+        "volume_ml": "400",
+        "crossmatch_result": "相容",
+        "issued_at": "2026-01-03 17:00",
+        "procedure_started_at": "2026-01-03 17:40",
+        "procedure_ended_at": "2026-01-03 18:10",
+        "consent_signed_at": "2026-01-03 16:50",
+        "dept": "普外科"
+      },
+      "field_rows": {
+        "bag_no": 21,
+        "abo": 21,
+        "rhd": 21,
+        "volume_ml": 21,
+        "crossmatch_result": 21,
+        "issued_at": 21,
+        "procedure_started_at": 21,
+        "procedure_ended_at": 21,
+        "consent_signed_at": 21,
+        "dept": 21
+      },
+      "observations": [
+        {
+          "observation_item": "输血中反应",
+          "observation_value": "无",
+          "observation_at": "2026-01-03 17:55:00",
+          "recorder": "周护",
+          "source_row": 22,
+          "patient_ref": ""
+        }
+      ],
+      "issues": [
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断签字",
+          "message": "这张投递表没有「适应证判断签字」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断签字",
+          "source_row": 3,
+          "severity": "warn"
+        },
+        {
+          "code": "E_COLUMN_ABSENT",
+          "field_path": "header.适应证判断时间",
+          "message": "这张投递表没有「适应证判断时间」栏，该环节需由临床侧系统补",
+          "value": "",
+          "expected": "适应证判断时间",
+          "source_row": 3,
+          "severity": "warn"
+        }
+      ],
+      "stages": [],
+      "events": [],
+      "stages_view": {
+        "bag": {
+          "unit_number": "0010",
+          "product_code": "",
+          "abo": "A",
+          "rhd": "RhD+",
+          "collection_volume": 400,
+          "sibling_bag_no": ""
+        },
+        "request": {
+          "request_no": "",
+          "requesting_dept": "普外科",
+          "priority": "常规",
+          "reason_code": "",
+          "requested_at": null,
+          "emergency": false,
+          "requested_abo": "",
+          "patient_ref": "",
+          "duplicate_request_no": ""
+        },
+        "consent": {
+          "signed_at": "2026-01-03 16:50:00",
+          "signed_by": ""
+        },
+        "indication": {
+          "approved_by": "",
+          "approved_at": null,
+          "reason_code": ""
+        },
+        "dispense": {
+          "crossmatch_result": "相容",
+          "issued_at": "2026-01-03 17:00:00",
+          "issued_by": "",
+          "events": []
+        },
+        "procedure": {
+          "started_at": "2026-01-03 17:40:00",
+          "ended_at": "2026-01-03 18:10:00",
+          "performed_by": "",
+          "patient_ref": ""
+        },
+        "adverse_event": {
+          "event_type": "",
+          "occurred_at": null,
+          "reported_by": "",
+          "reported_to_dept": "",
+          "disposition_measure": "",
+          "disposition_at": null,
+          "outcome": "",
+          "handled": false
+        },
+        "void": {
+          "voided_at": null,
+          "voided_by": "",
+          "reason": ""
+        },
+        "handover": {
+          "from_staff": "",
+          "to_staff": "",
+          "at": null
+        },
+        "skip": {
+          "reason": "",
+          "approved_by": ""
+        }
+      }
+    }
+  ],
+  "verdicts": [
+    {
+      "bag_no": "BT-2026-0001",
+      "verdict": "漏环",
+      "stage": "输血中观察",
+      "basis_anchor": "投递表第 4 行 · 输注速度、患者反应、血压（这一环没有留下可核对的记录）",
+      "source_row": 4,
+      "rule_id": "R1",
+      "detail": "「输血中观察」缺记录（输注速度、患者反应、血压），须由责任科室补齐"
+    },
+    {
+      "bag_no": "BT-2026-0002",
+      "verdict": "漏环",
+      "stage": "输血中观察",
+      "basis_anchor": "投递表第 7 行 · 输注速度、患者反应、血压（这一环没有留下可核对的记录）",
+      "source_row": 7,
+      "rule_id": "R1",
+      "detail": "「输血中观察」缺记录（输注速度、患者反应、血压），须由责任科室补齐"
+    },
+    {
+      "bag_no": "BT-2026-0003",
+      "verdict": "环节顺序颠倒",
+      "stage": "输血治疗知情同意",
+      "basis_anchor": "投递表第 9 行 · 知情同意签署时间=2026-01-03 11:30，晚于第 9 行 · 输血开始时间=2026-01-03 11:00",
+      "source_row": 9,
+      "rule_id": "R5",
+      "detail": "先输血后补签知情同意，环节顺序颠倒，须由责任科室核实并补正"
+    },
+    {
+      "bag_no": "0004",
+      "verdict": "漏环",
+      "stage": "输血中观察",
+      "basis_anchor": "投递表第 11 行 · 输注速度、患者反应、血压（这一环没有留下可核对的记录）",
+      "source_row": 11,
+      "rule_id": "R1",
+      "detail": "「输血中观察」缺记录（输注速度、患者反应、血压），须由责任科室补齐"
+    },
+    {
+      "bag_no": "BT-2026-0005",
+      "verdict": "漏环",
+      "stage": "输血中观察",
+      "basis_anchor": "投递表第 12 行 · 输注速度、患者反应、血压（这一环没有留下可核对的记录）",
+      "source_row": 12,
+      "rule_id": "R1",
+      "detail": "「输血中观察」缺记录（输注速度、患者反应、血压），须由责任科室补齐"
+    },
+    {
+      "bag_no": "0006",
+      "verdict": "漏环",
+      "stage": "输血中观察",
+      "basis_anchor": "投递表第 15 行 · 输注速度、患者反应、血压（这一环没有留下可核对的记录）",
+      "source_row": 15,
+      "rule_id": "R1",
+      "detail": "「输血中观察」缺记录（输注速度、患者反应、血压），须由责任科室补齐"
+    },
+    {
+      "bag_no": "0008",
+      "verdict": "跳环未留痕",
+      "stage": "配血",
+      "basis_anchor": "投递表第 18 行 · crossmatch_result（跳过这一环却没有留痕）（链上没有跳过理由与审批人）",
+      "source_row": 18,
+      "rule_id": "R2",
+      "detail": "跳过这一环却没有留下跳过理由与审批人，请补齐留痕"
+    },
+    {
+      "bag_no": "0009",
+      "verdict": "漏环",
+      "stage": "输血中观察",
+      "basis_anchor": "投递表第 20 行 · 输注速度、患者反应、血压（这一环没有留下可核对的记录）",
+      "source_row": 20,
+      "rule_id": "R1",
+      "detail": "「输血中观察」缺记录（输注速度、患者反应、血压），须由责任科室补齐"
+    },
+    {
+      "bag_no": "0010",
+      "verdict": "漏环",
+      "stage": "输血中观察",
+      "basis_anchor": "投递表第 21 行 · 输注速度、患者反应、血压（这一环没有留下可核对的记录）",
+      "source_row": 21,
+      "rule_id": "R1",
+      "detail": "「输血中观察」缺记录（输注速度、患者反应、血压），须由责任科室补齐"
+    }
+  ]
+}

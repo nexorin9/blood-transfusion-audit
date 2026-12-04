@@ -1,0 +1,54 @@
+# 临床用血审核 · 制度基线环节清单（不可随院内口径改动）
+#
+# 这张表**不是**运行时配置，是「制度要求有哪几个环节」的底账。作用只有一个：
+# 拿它跟本院当前生效的 `stages.yaml` 比对，看出本院**增了哪些环节、减了哪些
+# 环节**——减环节必须写理由，没有理由的删除在装载时就被拒掉。
+#
+# 制度依据：国卫医发〔2018〕8号 十七（二）2
+#   「临床用血审核包括但不限于用血申请、输血治疗知情同意、适应证判断、配血、
+#     取血发血、临床输血、输血中观察和输血后管理等环节，**并全程记录，
+#     保障信息可追溯**」。
+#
+# 原文用「包括但不限于」，即环节清单每院可增减。所以：
+#   - 增环节 → 在 `stages.yaml` 里加一条，标 `origin: hospital-local`
+#              （院内配置），依据待补；
+#   - 减环节 → 在 `stages.yaml` 的 `removed_stages` 里写明**理由 + 审批人**，
+#              本文件里的底账**不动**——底账是制度的，删不得。
+#
+# 字段：
+#   seq       制度基线里的环节序号
+#   stage     环节名（与 `stages.yaml` 的 stage 同名才认得出来）
+#   required  该环在制度上是否必审（必审环节不许无理由删）
+
+version: "stages-baseline-2018-08"
+effective_from: "2018-08-01"
+basis: "国卫医发〔2018〕8号 十七（二）2（临床用血审核包括但不限于用血申请、输血治疗知情同意、适应证判断、配血、取血发血、临床输血、输血中观察和输血后管理等环节，并全程记录，保障信息可追溯）"
+
+stages:
+  - seq: 1
+    stage: 用血申请
+    required: true
+  - seq: 2
+    stage: 输血治疗知情同意
+    required: true
+  - seq: 3
+    stage: 适应证判断
+    required: true
+  - seq: 4
+    stage: 配血
+    required: true
+  - seq: 5
+    stage: 取血发血
+    required: true
+  - seq: 6
+    stage: 临床输血
+    required: true
+  - seq: 7
+    stage: 输血中观察
+    required: true
+  - seq: 8
+    stage: 输血后管理
+    required: true
+  - seq: 9
+    stage: 临床用血审核
+    required: true

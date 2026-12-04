@@ -1,0 +1,124 @@
+# 值班表（版本化）
+#
+# 这张表回答的问题是：**这个时刻、这个科室的这个岗位，当班的是谁**。
+#
+# 责任方不是固定的人，是「这个班次上的那个人」。排班改了就改这张表并升版本号，
+# 不改码。版本号随每次交接写进事件链（`route.duty_handover`），事后能复核
+# 「当时是按哪一版排班把棒交出去的」。
+#
+# 字段：
+#   dept / role        —— 科室与责任岗位（配血岗 / 临床医师 / 床旁护理 / 医务科）
+#   shift              —— 班次名（当班人的班次标签）
+#   start / end        —— 班次时段（HH:MM）。`end <= start` 表示跨零点（17:30 → 08:00）
+#   staff_id           —— 当班人工号
+#   backup_staff_id    —— 备份人工号（本班不在时的第一顺位，兜底路由见任务 24）
+#   channel_id         —— 该班次对应的责任通道身份（注册表按此身份登记与刷新）
+#
+# 交接窗：`handover_window_minutes` = 15，班次边界**前后各留 15 分钟**。
+#   边界前 15 分钟 —— 离班准备交接，责任方仍是本班（`handover_pending`）；
+#   边界后 15 分钟 —— 棒已切到下一班，责任方是接班的人（`handover_done`）。
+# 边界前后的这半小时是**交接窗**，交班清单在这段时间里生成并落痕。
+
+version: "duty-2026.12.03-1"
+handover_window_minutes: 15
+
+shifts:
+  # -- 普外科 · 临床医师（谁申请谁接：申请、知情同意、适应证判断、输后管理）----
+  - dept: 普外科
+    role: 临床医师
+    shift: 白班
+    start: "08:00"
+    end: "17:30"
+    staff_id: LC-3001
+    backup_staff_id: LC-3002
+    channel_id: CH-LC-01
+  - dept: 普外科
+    role: 临床医师
+    shift: 夜班
+    start: "17:30"
+    end: "08:00"
+    staff_id: LC-3101
+    backup_staff_id: LC-3102
+    channel_id: CH-LC-02
+
+  # -- 普外科 · 床旁护理（临床输血、输中观察）--------------------------------
+  - dept: 普外科
+    role: 床旁护理
+    shift: 白班
+    start: "08:00"
+    end: "17:30"
+    staff_id: HL-4001
+    backup_staff_id: HL-4002
+    channel_id: CH-BS-01
+  - dept: 普外科
+    role: 床旁护理
+    shift: 夜班
+    start: "17:30"
+    end: "08:00"
+    staff_id: HL-4101
+    backup_staff_id: HL-4102
+    channel_id: CH-BS-02
+
+  # -- 血液科 · 临床医师（血液科是输血大户，单独排班）------------------------
+  - dept: 血液科
+    role: 临床医师
+    shift: 白班
+    start: "08:00"
+    end: "17:30"
+    staff_id: XY-5001
+    backup_staff_id: XY-5002
+    channel_id: CH-XY-01
+  - dept: 血液科
+    role: 临床医师
+    shift: 夜班
+    start: "17:30"
+    end: "08:00"
+    staff_id: XY-5101
+    backup_staff_id: XY-5102
+    channel_id: CH-XY-02
+
+  # -- 血液科 · 床旁护理 ----------------------------------------------------
+  - dept: 血液科
+    role: 床旁护理
+    shift: 白班
+    start: "08:00"
+    end: "17:30"
+    staff_id: XY-6001
+    backup_staff_id: XY-6002
+    channel_id: CH-XY-03
+  - dept: 血液科
+    role: 床旁护理
+    shift: 夜班
+    start: "17:30"
+    end: "08:00"
+    staff_id: XY-6101
+    backup_staff_id: XY-6102
+    channel_id: CH-XY-04
+
+  # -- 输血科 · 配血岗（配血、取血发血）---------------------------------------
+  - dept: 输血科
+    role: 配血岗
+    shift: 白班
+    start: "08:00"
+    end: "17:30"
+    staff_id: SX-1001
+    backup_staff_id: SX-1002
+    channel_id: CH-PB-01
+  - dept: 输血科
+    role: 配血岗
+    shift: 夜班
+    start: "17:30"
+    end: "08:00"
+    staff_id: SX-1101
+    backup_staff_id: SX-1102
+    channel_id: CH-PB-02
+
+  # -- 医务科 · 临床用血审核（常白班；夜间无人值班是真实院况，不是配置漏了）----
+  - dept: 医务科
+    role: 医务科
+    shift: 常白班
+    start: "08:30"
+    end: "17:00"
+    staff_id: YW-2001
+    backup_staff_id: YW-2002
+    channel_id: CH-YW-01

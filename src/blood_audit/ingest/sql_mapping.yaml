@@ -1,0 +1,214 @@
+# 只读视图列名映射（② 取数形态）
+#
+# 院内视图的列名各院不同、也会变，所以「视图名 → 列名 → 统一字段名」走配置，
+# 不写死在代码里。改列名改这里，不改码；配置版本随事件链留痕。
+#
+# 字段说明：
+#   field    统一袋链字段名（与 blood_audit.ingest.normalize 的规范字段名一致）
+#   type     期望类型：text / int / bool / timestamp
+#   required 是否必填；缺必填列 → 拒绝受理该视图并点名缺哪一列
+#   owner    这一列该找谁要。列缺了或类型变了，错误里直接点名（任务 20）
+#
+# 版本：m2-2026-05（跨段口径：视图加 side；床旁「取血接收时间」与血库
+# 「发血时间」映射到同一规范字段，两侧值不同即记跨段记录，不静默合并）
+#
+# 版本：m2-2026-03（新增 owner 字段：结构漂移时报错要能说清「该向谁要」）
+#
+# 2026-12-03 变更：作废三列（voided_at / voided_by / void_reason）与
+# duplicate_request_no 补进用血申请视图。原属规范字段集但三种形态没对齐，
+# 导致「已作废仍发血」「同一袋号两申请」这两类异常只有一种形态能表达。
+
+version: "m2-2026-05"
+
+views:
+  blood_request:
+    label: "用血申请视图"
+    owner: "输血科台账维护人（信息科数据库管理员）"
+    key: bag_no
+    side: blood_bank
+    columns:
+      bag_no:
+        field: bag_no
+        type: text
+        required: true
+      request_no:
+        field: request_no
+        type: text
+        required: true
+      requesting_dept:
+        field: requesting_dept
+        type: text
+        required: true
+      priority:
+        field: priority
+        type: text
+        required: false
+      reason_code:
+        field: reason_code
+        type: text
+        required: false
+      emergency:
+        field: emergency
+        type: bool
+        required: false
+      request_at:
+        field: request_at
+        type: timestamp
+        required: false
+      consent_signed_at:
+        field: consent_signed_at
+        type: timestamp
+        required: false
+      consent_signed_by:
+        field: consent_signed_by
+        type: text
+        required: false
+      indication_approved_by:
+        field: indication_approved_by
+        type: text
+        required: false
+      indication_approved_at:
+        field: indication_approved_at
+        type: timestamp
+        required: false
+      voided_at:
+        field: voided_at
+        type: timestamp
+        required: false
+      voided_by:
+        field: voided_by
+        type: text
+        required: false
+      void_reason:
+        field: void_reason
+        type: text
+        required: false
+      duplicate_request_no:
+        field: duplicate_request_no
+        type: text
+        required: false
+
+  blood_issue:
+    label: "配血发血视图"
+    owner: "输血科台账维护人（信息科数据库管理员）"
+    key: bag_no
+    side: blood_bank
+    columns:
+      bag_no:
+        field: bag_no
+        type: text
+        required: true
+      product_code:
+        field: product_code
+        type: text
+        required: false
+      abo:
+        field: abo
+        type: text
+        required: true
+      rhd:
+        field: rhd
+        type: text
+        required: true
+      volume_ml:
+        field: volume_ml
+        type: int
+        required: false
+        # 单位要写明：视图列名不带单位信息，配置里声明了才算数。
+        # 没声明的容量列会被字段级校验报「单位缺失」（ml 与 L 混着填的来源）。
+        unit: ml
+      crossmatch_result:
+        field: crossmatch_result
+        type: text
+        required: true
+      issued_at:
+        field: issued_at
+        type: timestamp
+        required: true
+      issued_by:
+        field: issued_by
+        type: text
+        required: false
+      sibling_bag_no:
+        field: sibling_bag_no
+        type: text
+        required: false
+
+  transfusion_record:
+    label: "输血记录视图"
+    owner: "输血科台账维护人（信息科数据库管理员）"
+    key: bag_no
+    side: bedside
+    columns:
+      bag_no:
+        field: bag_no
+        type: text
+        required: true
+      procedure_started_at:
+        field: procedure_started_at
+        type: timestamp
+        required: true
+      procedure_ended_at:
+        field: procedure_ended_at
+        type: timestamp
+        required: false
+      # 「取血接收时间」——床旁记的**发血时刻**（护理从输血科接过血袋的时间）。
+      # 与血库台账的 issued_at 是**同一件事、两侧各记一份**：两边对不上时
+      # **不静默合并**，记成跨段记录，按发血时间分界仲裁；跨不过去就挂起
+      # 等人裁定（不替人挑一边）。
+      blood_received_at:
+        field: issued_at
+        type: timestamp
+        required: false
+      procedure_performed_by:
+        field: procedure_performed_by
+        type: text
+        required: false
+      post_management_at:
+        field: post_management_at
+        type: timestamp
+        required: false
+      post_management_by:
+        field: post_management_by
+        type: text
+        required: false
+      adverse_event_at:
+        field: adverse_event_at
+        type: timestamp
+        required: false
+      adverse_event_by:
+        field: adverse_event_by
+        type: text
+        required: false
+      adverse_event_reaction:
+        field: adverse_event_reaction
+        type: text
+        required: false
+      adverse_event_type:
+        field: adverse_event_type
+        type: text
+        required: false
+      adverse_event_measures:
+        field: adverse_event_measures
+        type: text
+        required: false
+      adverse_event_outcome:
+        field: adverse_event_outcome
+        type: text
+        required: false
+      observation_item:
+        field: observation_item
+        type: text
+        required: false
+      observation_value:
+        field: observation_value
+        type: text
+        required: false
+      observation_at:
+        field: observation_at
+        type: timestamp
+        required: false
+      observation_recorder:
+        field: recorder
+        type: text
+        required: false

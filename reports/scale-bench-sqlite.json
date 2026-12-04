@@ -1,0 +1,154 @@
+{
+  "schema": "blood-audit.scale-bench/v1",
+  "generated_at": "2026-12-04 05:18:37",
+  "command": "python3 scripts/bench_scale.py --bags 1000 --concurrency 200",
+  "cohort_path": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_088_20261203_011838/blood-transfusion-audit/data/synthetic/cohort_delivery.csv",
+  "seed": 20260101,
+  "db_url": "sqlite:////Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_088_20261203_011838/blood-transfusion-audit/data/bench/scale.db",
+  "engine": "SQLite（开发与测试库口径）",
+  "procs": 1,
+  "out_stem": "scale-bench-sqlite",
+  "machine": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M4",
+    "python": "3.10.20",
+    "cpu_count": 10
+  },
+  "scale": {
+    "target_bags": 1000,
+    "concurrency": 200,
+    "accept_workers": 16,
+    "sheets": 200,
+    "delivery_rows": 2907
+  },
+  "accept": {
+    "count": 1000,
+    "p50": 9.59,
+    "p95": 301.9,
+    "p99": 1079.77,
+    "max": 1913.62,
+    "mean": 63.09,
+    "ok": 1000,
+    "elapsed_s": 4.087,
+    "qps": 244.66,
+    "error_rate": 0.0,
+    "status_counts": {
+      "201": 1000
+    }
+  },
+  "returns": {
+    "count": 200,
+    "p50": 653.39,
+    "p95": 909.2,
+    "p99": 1157.03,
+    "max": 1381.93,
+    "mean": 657.0,
+    "error_rate": 0.0,
+    "throughput_per_s": 143.93,
+    "stages": 1383,
+    "advanced_bags": 200,
+    "stopped": 0,
+    "error_samples": []
+  },
+  "baseline": null,
+  "curve": [
+    {
+      "concurrency": 25,
+      "count": 25,
+      "p50": 87.09,
+      "p95": 200.21,
+      "p99": 258.53,
+      "max": 258.53,
+      "error_rate": 0.0,
+      "stages": 183
+    },
+    {
+      "concurrency": 50,
+      "count": 50,
+      "p50": 68.11,
+      "p95": 209.4,
+      "p99": 260.0,
+      "max": 260.0,
+      "error_rate": 0.0,
+      "stages": 358
+    },
+    {
+      "concurrency": 100,
+      "count": 100,
+      "p50": 143.89,
+      "p95": 384.87,
+      "p99": 430.74,
+      "max": 508.35,
+      "error_rate": 0.0,
+      "stages": 727
+    },
+    {
+      "concurrency": 200,
+      "count": 200,
+      "p50": 279.17,
+      "p95": 511.55,
+      "p99": 754.43,
+      "max": 860.93,
+      "error_rate": 0.0,
+      "stages": 1397
+    }
+  ],
+  "console": {
+    "captured": true,
+    "rows_ready_ms": 364.52,
+    "dom_content_loaded_ms": 43.0,
+    "load_event_ms": 43.2,
+    "first_contentful_paint_ms": 48.0,
+    "response_end_ms": 13.7,
+    "table_rows": 100,
+    "pager_text": "第 1 / 11 页 · 筛选后共 1075 条 · 每页 100 条",
+    "overview_count": "1075",
+    "pagination": {
+      "default_page_size": 100,
+      "default_count": 100,
+      "default_pages": 12,
+      "page_size": 200,
+      "count": 200,
+      "pages": 6,
+      "total": 1200
+    },
+    "interactive": true,
+    "screenshot": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_088_20261203_011838/blood-transfusion-audit/docs/screenshots/console-scale-load.png",
+    "load_running_during_capture": true
+  },
+  "gates": [
+    {
+      "name": "环节推进延迟 P95",
+      "ok": false,
+      "detail": "909.2 ms ≤ 300 ms"
+    },
+    {
+      "name": "并发回传错误率",
+      "ok": true,
+      "detail": "0.0000% ≤ 1%"
+    },
+    {
+      "name": "受理接口错误率",
+      "ok": true,
+      "detail": "0.0000% ≤ 1%"
+    },
+    {
+      "name": "首屏渲染不塌",
+      "ok": true,
+      "detail": "首屏出数 364.52 ms · 表格 100 行（≤200）· 可交互 是"
+    },
+    {
+      "name": "200 行分页生效",
+      "ok": true,
+      "detail": "在途 1200 条 · 每页 200 行 · 本页 200 行 · 共 6 页"
+    }
+  ],
+  "verdict": "**有门槛未达标**：环节推进延迟 P95",
+  "notes": [
+    "准入上限在压测口径里放开到 1200 条（`BLOOD_ADMISSION_CAPACITY`）。不放开的话第 201 条会被**产品自己的**准入闸门拒收——那是运营口径，不是压测失败。",
+    "床旁回传的生产入口是**投递目录**（共享盘丢表），没有 HTTP 写入口，所以并发回传压的是受理台**服务层**：同一个 app 实例、同一个落库引擎、同一份事件链；HTTP 层另由 A 段的受理 QPS 覆盖。",
+    "**引擎口径**：这一跑用的是 SQLite（开发与测试库）。SQLite 只有**一个写者**，200 张床旁回传同时落库会被串行化——单次事务 2.6ms × 200 ≈ 0.52s，P95 天然落在 500ms 上下，量的是**库的写串行**而不是受理台本身的处理能力。生产口径见 spec.md「进程」一节：**生产 PostgreSQL**，用 `--pg-embedded`（或 `--db-url`）再跑一遍即可对照。",
+    "首屏采集时负载仍在跑（是），采集期间的负载由反复并发回传维持。"
+  ]
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>设计令牌样张 · 临床用血审核闭环系统</title>
+  <!-- 样张页只引用真实令牌与真实样式层，不写任何裸色值与裸字号 -->
+  <link rel="stylesheet" href="../src/blood_audit/web/styles.css" />
+  <style>
+    .specimen {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-8);
+    }
+    .specimen__title {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(var(--col-truncate), 1fr));
+      gap: var(--space-3);
+    }
+    .swatch {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--color-bg-card);
+    }
+    .swatch__chip {
+      height: var(--space-10);
+    }
+    .swatch__meta {
+      padding: var(--space-2) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    .specimen__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .specimen__grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+      }
+    }
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-4);
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .type-row__label {
+      width: var(--col-truncate);
+      flex: none;
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+    }
+  </style>
+</head>
+<body>
+  <main class="specimen">
+    <header class="specimen__title">
+      <h1>设计令牌样张</h1>
+      <p class="text-muted text-xs">
+        本页是令牌层的实拍样张：所有颜色、字号、间距均来自
+        <code>tokens.css</code> 与 <code>src/blood_audit/web/styles.css</code>，页面本身不写任何裸色值。
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="card__header">
+        <h2>色彩令牌</h2>
+        <span class="badge badge--neutral">中性层 / 主色 / 语义四色</span>
+      </div>
+      <div class="card__body">
+        <div class="swatches" id="swatches"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__header">
+        <h2>字号阶梯</h2>
+        <span class="badge badge--neutral">基数 14px，Web 端一律 rem</span>
+      </div>
+      <div class="card__body" id="typerows"></div>
+    </section>
+
+    <section class="card">
+      <div class="card__header">
+        <h2>按钮七态</h2>
+        <span class="badge badge--neutral">默认 / 禁用 / 加载为静态态</span>
+      </div>
+      <div class="card__body">
+        <div class="row" style="flex-wrap: wrap; gap: var(--space-3);">
+          <button class="btn btn--primary" type="button">认领袋次</button>
+          <button class="btn" type="button">查看依据</button>
+          <button class="btn btn--ghost" type="button">导出</button>
+          <button class="btn btn--danger" type="button">标记作废</button>
+          <button class="btn btn--primary" type="button" disabled>已认领</button>
+          <button class="btn btn--primary btn--loading" type="button">提交中</button>
+        </div>
+        <p class="text-muted text-xs" style="margin-top: var(--space-3);">
+          悬停与按下是交互态，由 scripts/capture_screenshots.py 真实触发后截取；焦点可见态见聚焦截图。
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__header">
+        <h2>状态徽章</h2>
+        <span class="badge badge--neutral">颜色 + 图标 + 文字三重表达</span>
+      </div>
+      <div class="card__body">
+        <div class="row" style="flex-wrap: wrap; gap: var(--space-2);" id="badges"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card__header">
+        <h2>在途袋次总览表</h2>
+        <span class="badge badge--info">粘性表头 · 数值右对齐 · tabular-nums</span>
+      </div>
+      <div class="card__body" style="padding: 0;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>袋号</th>
+              <th>申请单号</th>
+              <th>当前环节</th>
+              <th>责任人</th>
+              <th class="cell-num">剩余时限</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">BT-2026-0003</td>
+              <td class="num">REQ-2026-0011</td>
+              <td>输血治疗知情同意</td>
+              <td>血液内科 · 张医师</td>
+              <td class="cell-num">08:42</td>
+              <td><span class="badge badge--warning"><svg class="icon icon--sm" aria-hidden="true"><use href="../src/blood_audit/web/icons.svg#icon-circle-help"></use></svg>待确认</span></td>
+            </tr>
+            <tr>
+              <td class="num">BT-2026-0007</td>
+              <td class="num">REQ-2026-0014</td>
+              <td>临床输血</td>
+              <td>普外科 · 李护士</td>
+              <td class="cell-num">21:05</td>
+              <td><span class="badge badge--info"><svg class="icon icon--sm" aria-hidden="true"><use href="../src/blood_audit/web/icons.svg#icon-activity"></use></svg>在途</span></td>
+            </tr>
+            <tr>
+              <td class="num">BT-2026-0009</td>
+              <td class="num">REQ-2026-0016</td>
+              <td>输中观察</td>
+              <td>急诊科 · 王护士</td>
+              <td class="cell-num">-03:12</td>
+              <td><span class="badge badge--danger"><svg class="icon icon--sm" aria-hidden="true"><use href="../src/blood_audit/web/icons.svg#icon-alert-triangle"></use></svg>已超时</span></td>
+            </tr>
+            <tr>
+              <td class="num">BT-2026-0011</td>
+              <td class="num">REQ-2026-0018</td>
+              <td>输后管理</td>
+              <td>血液内科 · 张医师</td>
+              <td class="cell-num">—</td>
+              <td><span class="badge badge--success"><svg class="icon icon--sm" aria-hidden="true"><use href="../src/blood_audit/web/icons.svg#icon-circle-check"></use></svg>已闭环</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="specimen__grid">
+      <div class="card">
+        <div class="card__header"><h3>加载态</h3></div>
+        <div class="card__body">
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <p class="text-xs text-muted" style="margin-top: var(--space-3);">正在取在途袋次</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__body">
+          <div class="state">
+            <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="../src/blood_audit/web/icons.svg#icon-inbox"></use></svg>
+            <p class="state__title">当前没有未闭环的用血单</p>
+            <p class="state__desc">新的用血申请到达时会自动出现在这里第一行。</p>
+            <div class="state__action"><button class="btn btn--ghost btn--sm" type="button">查看最近已闭环</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card__body">
+          <div class="state state--error">
+            <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="../src/blood_audit/web/icons.svg#icon-wifi-off"></use></svg>
+            <p class="state__title">未能连上输血科送单接口</p>
+            <p class="state__desc">已连续失败 3 次，最后一次成功 08:12。已转人工登记通道，请通知值班同事补录。</p>
+            <div class="state__action"><button class="btn btn--sm" type="button">转文件投递</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 样张页脚本：只做令牌展示，不含业务逻辑
+    const SWATCHES = [
+      ["--color-bg-page", "var(--color-bg-page)", "页面背景"],
+      ["--color-bg-card", "var(--color-bg-card)", "卡片背景"],
+      ["--color-bg-subtle", "var(--color-bg-subtle)", "表头 / 行悬停"],
+      ["--color-border", "var(--color-border)", "分隔线"],
+      ["--color-text", "var(--color-text)", "主文字"],
+      ["--color-text-muted", "var(--color-text-muted)", "次要文字"],
+      ["--color-primary", "var(--color-primary)", "主色"],
+      ["--color-primary-soft", "var(--color-primary-soft)", "主色浅底"],
+      ["--color-danger", "var(--color-danger)", "danger"],
+      ["--color-warning", "var(--color-warning)", "warning"],
+      ["--color-success", "var(--color-success)", "success"],
+      ["--color-info", "var(--color-info)", "info"],
+    ];
+
+    const TYPES = [
+      ["--text-2xs", "var(--text-2xs)", "辅助标记"],
+      ["--text-xs", "var(--text-xs)", "表头 / 徽章"],
+      ["--text-sm", "var(--text-sm)", "表格正文"],
+      ["--text-base", "var(--text-base)", "正文 / 按钮"],
+      ["--text-lg", "var(--text-lg)", "区块标题"],
+      ["--text-xl", "var(--text-xl)", "小节标题"],
+      ["--text-2xl", "var(--text-2xl)", "页面主标题"],
+      ["--text-3xl", "var(--text-3xl)", "概览数字"],
+    ];
+
+    const BADGES = [
+      ["badge--success", "circle-check", "已闭环"],
+      ["badge--info", "activity", "在途"],
+      ["badge--neutral", "circle-dot", "待认领"],
+      ["badge--warning", "circle-help", "待确认"],
+      ["badge--warning", "arrow-left-right", "待裁定"],
+      ["badge--danger", "alert-triangle", "已超时"],
+      ["badge--danger", "wifi-off", "通道不可达"],
+      ["badge--neutral", "circle-x", "已作废"],
+    ];
+
+    const swatchBox = document.getElementById("swatches");
+    SWATCHES.forEach(([token, value, label]) => {
+      const cell = document.createElement("div");
+      cell.className = "swatch";
+      const chip = document.createElement("div");
+      chip.className = "swatch__chip";
+      chip.style.backgroundColor = value;
+      const meta = document.createElement("div");
+      meta.className = "swatch__meta";
+      const name = document.createElement("span");
+      name.className = "num text-xs";
+      name.textContent = token;
+      const desc = document.createElement("span");
+      desc.className = "text-xs text-muted";
+      desc.textContent = label;
+      meta.append(name, desc);
+      cell.append(chip, meta);
+      swatchBox.append(cell);
+    });
+
+    const typeBox = document.getElementById("typerows");
+    TYPES.forEach(([token, value, label]) => {
+      const row = document.createElement("div");
+      row.className = "type-row";
+      const tag = document.createElement("span");
+      tag.className = "type-row__label num";
+      tag.textContent = token;
+      const sample = document.createElement("span");
+      sample.style.fontSize = value;
+      sample.textContent = "临床用血审核 " + label;
+      row.append(tag, sample);
+      typeBox.append(row);
+    });
+
+    const badgeBox = document.getElementById("badges");
+    BADGES.forEach(([cls, icon, text]) => {
+      const badge = document.createElement("span");
+      badge.className = "badge " + cls;
+      badge.innerHTML =
+        '<svg class="icon icon--sm" aria-hidden="true"><use href="../src/blood_audit/web/icons.svg#icon-' + icon + '"></use></svg>';
+      badge.append(document.createTextNode(text));
+      badgeBox.append(badge);
+    });
+  </script>
+</body>
+</html>

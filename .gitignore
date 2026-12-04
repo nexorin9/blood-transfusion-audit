@@ -1,0 +1,42 @@
+# 运行时数据与凭据
+.env
+.env.*
+!.env.example
+data/
+logs/
+out/                    # CLI 运行产物：判定明细 / 袋链 / 审核底稿 xlsx 与 html（跑一次就重生成，不入库）
+.benchmarks/            # pytest-benchmark 缓存
+
+# 运行期日志（结构化 JSONL 与告警日志都在 logs/ 下，这里兜底散落的 *.log）
+*.log
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# 前端与构建产物
+node_modules/
+.next/
+.nuxt/
+target/
+coverage/
+
+# 轮次元数据（不属于本项目发布内容）
+score.json
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store

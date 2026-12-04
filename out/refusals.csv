@@ -1,0 +1,2 @@
+﻿bag_no,reason_class,code,reason,rule_id,field_path,source_anchor
+0007,字段缺失,E_FIELD_UNPARSABLE,「issued_at」的值不可解析，判不了，转人工核对,R1,issued_at,投递表第 17 行 · issued_at（值不可解析，判不了，转人工核对）
